@@ -1,0 +1,16 @@
+
+from typing import Literal, Optional
+from pydantic import BaseModel, ConfigDict
+
+
+class AudioStatusUpdateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    status: Literal[
+        "uploaded",
+        "transcribing",
+        "transcribed",
+        "failed"
+    ]
+
+    transcript: Optional[str] = None

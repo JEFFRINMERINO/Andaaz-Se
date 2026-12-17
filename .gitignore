@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Andaaz Se - local backend runtime data
+backend/data/*.json
+
+# Temporary audio files used for local testing
+backend/test_audio.wav
