@@ -1,6 +1,6 @@
-
+import os
 from fastapi.testclient import TestClient
-
+os.environ["ANDAAZ_AI_PROVIDER"] = "mock"
 from app.main import app
 
 client = TestClient(app)
