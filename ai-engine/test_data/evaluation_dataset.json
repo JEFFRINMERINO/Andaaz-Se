@@ -1,0 +1,117 @@
+
+[
+  {
+    "id": "recipe_001",
+    "language": "en-IN",
+    "transcript": "To prepare sambar, take one cup of toor dal, two tomatoes, and a little turmeric powder. Cook the dal until soft. Add tomatoes, turmeric, salt and water. Boil until cooked.",
+    "expected": {
+      "recipe_name": "sambar",
+      "ingredients": [
+        {
+          "name": "toor dal",
+          "quantity": "one",
+          "unit": "cup",
+          "is_approximate": false
+        },
+        {
+          "name": "tomatoes",
+          "quantity": "two",
+          "unit": null,
+          "is_approximate": false
+        },
+        {
+          "name": "turmeric powder",
+          "quantity": "a little",
+          "unit": null,
+          "is_approximate": true
+        },
+        {
+          "name": "salt",
+          "quantity": null,
+          "unit": null,
+          "is_approximate": false
+        },
+        {
+          "name": "water",
+          "quantity": null,
+          "unit": null,
+          "is_approximate": false
+        }
+      ],
+      "steps": [
+        "Cook the dal until soft.",
+        "Add tomatoes, turmeric, salt and water.",
+        "Boil until cooked."
+      ]
+    }
+  },
+  {
+    "id": "recipe_002",
+    "language": "ta-IN",
+    "transcript": "சாம்பார் செய்ய ஒரு கப் துவரம் பருப்பு, இரண்டு தக்காளி, சிறிதளவு மஞ்சள் தூள் எடுத்துக் கொள்ளவும். பருப்பை நன்றாக வேகவைக்கவும்.",
+    "expected": {
+      "recipe_name": "சாம்பார்",
+      "ingredients": [
+        {
+          "name": "துவரம் பருப்பு",
+          "quantity": "ஒரு",
+          "unit": "கப்",
+          "is_approximate": false
+        },
+        {
+          "name": "தக்காளி",
+          "quantity": "இரண்டு",
+          "unit": null,
+          "is_approximate": false
+        },
+        {
+          "name": "மஞ்சள் தூள்",
+          "quantity": "சிறிதளவு",
+          "unit": null,
+          "is_approximate": true
+        }
+      ],
+      "steps": [
+        "பருப்பை நன்றாக வேகவைக்கவும்."
+      ]
+    }
+  },
+  {
+    "id": "recipe_003",
+    "language": "hi-IN",
+    "transcript": "दाल बनाने के लिए एक कप अरहर दाल और दो टमाटर लें। दाल को नरम होने तक पकाएं। फिर टमाटर, नमक और हल्दी डालें।",
+    "expected": {
+      "recipe_name": "दाल",
+      "ingredients": [
+        {
+          "name": "अरहर दाल",
+          "quantity": "एक",
+          "unit": "कप",
+          "is_approximate": false
+        },
+        {
+          "name": "टमाटर",
+          "quantity": "दो",
+          "unit": null,
+          "is_approximate": false
+        },
+        {
+          "name": "नमक",
+          "quantity": null,
+          "unit": null,
+          "is_approximate": false
+        },
+        {
+          "name": "हल्दी",
+          "quantity": null,
+          "unit": null,
+          "is_approximate": false
+        }
+      ],
+      "steps": [
+        "दाल को नरम होने तक पकाएं।",
+        "फिर टमाटर, नमक और हल्दी डालें।"
+      ]
+    }
+  }
+]
