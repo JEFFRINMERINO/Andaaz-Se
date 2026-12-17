@@ -1,0 +1,23 @@
+{
+  "recipe_id": "string",
+  "recipe_name": "string",
+  "original_language": "string",
+  "original_transcript": "string",
+  "translated_transcript": "string or null",
+  "ingredients": [
+    {
+      "name": "string",
+      "quantity": "string or null",
+      "unit": "string or null",
+      "is_approximate": "boolean"
+    }
+  ],
+  "steps": [
+    {
+      "step_number": "integer",
+      "instruction": "string"
+    }
+  ],
+  "audio_reference": "string or null",
+  "processing_status": "string"
+}
