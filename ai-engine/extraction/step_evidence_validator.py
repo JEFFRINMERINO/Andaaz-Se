@@ -1,17 +1,19 @@
 
 import re
+import string
 
 from multilingual.ingredient_dictionary import (
     find_ingredient_matches,
 )
+
 from multilingual.quantity_dictionary import (
-    APPROXIMATE_QUANTITIES,
     find_exact_quantity,
     get_measurement_unit,
     normalize_text as normalize_quantity_text,
 )
 
 
+# Language-specific stopwords
 STOPWORDS = {
     "en-IN": {
         "a", "an", "the", "and", "then", "to", "in",
@@ -27,11 +29,8 @@ STOPWORDS = {
     }
 }
 
-PUNCTUATION = ".,!?;:।॥()[]{}\"'“”‘’"
 
-
-# These are deliberately limited to recognizable cooking methods.
-# Unknown verbs are not automatically rejected.
+# Recognizable cooking methods by language
 COOKING_METHODS = {
     "en-IN": [
         "boil", "fry", "deep fry", "deep-fry",
@@ -48,15 +47,16 @@ COOKING_METHODS = {
 }
 
 
+PUNCTUATION = string.punctuation + "।॥"
+
+
 def _normalize(text: str) -> str:
     """Normalize whitespace without changing the original script."""
-
-    return re.sub(r"\s+", " ", text.lower()).strip()
+    return re.sub(r"\s+", " ", text.casefold()).strip()
 
 
 def _tokenize(text: str, language_code: str) -> list[str]:
     """Tokenize while preserving Tamil and Hindi Unicode characters."""
-
     normalized = _normalize(text)
     stopwords = STOPWORDS.get(language_code, set())
 
@@ -73,7 +73,6 @@ def _tokenize(text: str, language_code: str) -> list[str]:
 
 def _split_sentences(transcript: str) -> list[str]:
     """Split transcript into source sentences."""
-
     return [
         sentence.strip()
         for sentence in re.split(
@@ -90,11 +89,9 @@ def _find_best_evidence(
     language_code: str
 ) -> dict:
     """Find the source sentence with the strongest token overlap."""
+    instruction_tokens = set(_tokenize(instruction, language_code))
 
-    instruction_tokens = _tokenize(instruction, language_code)
-    unique_instruction_tokens = set(instruction_tokens)
-
-    if not unique_instruction_tokens:
+    if not instruction_tokens:
         return {
             "score": 0.0,
             "evidence_sentence": None,
@@ -111,12 +108,10 @@ def _find_best_evidence(
         source_tokens = set(_tokenize(sentence, language_code))
 
         matched_tokens = sorted(
-            unique_instruction_tokens.intersection(source_tokens)
+            instruction_tokens.intersection(source_tokens)
         )
 
-        score = (
-            len(matched_tokens) / len(unique_instruction_tokens)
-        )
+        score = len(matched_tokens) / len(instruction_tokens)
 
         if score > best_result["score"]:
             best_result = {
@@ -133,13 +128,7 @@ def _find_unsupported_ingredients(
     transcript: str,
     language_code: str
 ) -> list[str]:
-    """
-    Find known ingredients in the instruction that do not occur
-    anywhere in the original transcript.
-
-    Unknown regional ingredients are not rejected.
-    """
-
+    """Find known ingredients absent from the original transcript."""
     instruction_ingredients = find_ingredient_matches(
         instruction, language_code
     )
@@ -161,7 +150,6 @@ def _find_unsupported_methods(
     language_code: str
 ) -> list[str]:
     """Detect recognized cooking methods added to a generated step."""
-
     if not evidence_sentence:
         return []
 
@@ -186,7 +174,6 @@ def _find_unsupported_methods(
 
 def _find_numeric_values(text: str) -> set[str]:
     """Extract numeric values, including decimals and fractions."""
-
     matches = re.findall(
         r"(?<!\w)\d+(?:[.,]\d+)?(?:/\d+)?(?!\w)",
         text
@@ -200,34 +187,35 @@ def _find_numeric_values(text: str) -> set[str]:
 
 def _find_unsupported_quantities(
     instruction: str,
-    transcript: str,
+    evidence_sentence: str | None,
     language_code: str
 ) -> list[str]:
-    """Detect added numeric or spoken exact quantities."""
+    """Detect quantities not supported by the selected evidence sentence."""
+    if not evidence_sentence:
+        return []
 
     instruction_numbers = _find_numeric_values(instruction)
-    transcript_numbers = _find_numeric_values(transcript)
+    evidence_numbers = _find_numeric_values(evidence_sentence)
 
     unsupported = sorted(
-        instruction_numbers - transcript_numbers
+        instruction_numbers - evidence_numbers
     )
 
     instruction_quantity = find_exact_quantity(
         instruction, language_code
     )
 
-    transcript_quantity = find_exact_quantity(
-        transcript, language_code
-    )
-
-    if instruction_quantity and not instruction_numbers:
+    if instruction_quantity:
         normalized_instruction_quantity = normalize_quantity_text(
             instruction_quantity
         )
 
+        normalized_evidence = normalize_quantity_text(
+            evidence_sentence
+        )
+
         if (
-            normalized_instruction_quantity
-            not in normalize_quantity_text(transcript)
+            normalized_instruction_quantity not in normalized_evidence
             and instruction_quantity not in unsupported
         ):
             unsupported.append(instruction_quantity)
@@ -237,20 +225,22 @@ def _find_unsupported_quantities(
 
 def _find_unsupported_units(
     instruction: str,
-    transcript: str,
+    evidence_sentence: str | None,
     language_code: str
 ) -> list[str]:
-    """Detect measurement units added to generated instructions."""
+    """Detect measurement units absent from the selected evidence."""
+    if not evidence_sentence:
+        return []
 
     instruction_unit = get_measurement_unit(
         instruction, language_code
     )
 
-    transcript_unit = get_measurement_unit(
-        transcript, language_code
+    evidence_unit = get_measurement_unit(
+        evidence_sentence, language_code
     )
 
-    if instruction_unit and not transcript_unit:
+    if instruction_unit and instruction_unit != evidence_unit:
         return [instruction_unit]
 
     return []
@@ -258,19 +248,18 @@ def _find_unsupported_units(
 
 def _find_unsupported_temporal_or_temperature_values(
     instruction: str,
-    transcript: str
+    evidence_sentence: str | None
 ) -> list[str]:
-    """
-    Detect added numeric cooking conditions.
-
-    Numeric values are checked independently, so this also catches
-    added durations and temperatures.
-    """
+    """Detect unsupported numeric cooking conditions."""
+    if not evidence_sentence:
+        return []
 
     instruction_numbers = _find_numeric_values(instruction)
-    transcript_numbers = _find_numeric_values(transcript)
+    evidence_numbers = _find_numeric_values(evidence_sentence)
 
-    return sorted(instruction_numbers - transcript_numbers)
+    return sorted(
+        instruction_numbers - evidence_numbers
+    )
 
 
 def validate_step_evidence(
@@ -288,7 +277,6 @@ def validate_step_evidence(
 
     This is rule-based lexical evidence checking, not semantic verification.
     """
-
     if not isinstance(steps, list):
         raise ValueError("Steps must be provided as a list.")
 
@@ -299,7 +287,6 @@ def validate_step_evidence(
     source_sentences = _split_sentences(transcript)
 
     for step in steps:
-
         if not isinstance(step, dict):
             raise ValueError("Each step must be a dictionary.")
 
@@ -342,33 +329,32 @@ def validate_step_evidence(
             )
 
         unsupported_quantities = _find_unsupported_quantities(
-            instruction, transcript, language_code
+            instruction, evidence_sentence, language_code
         )
 
         if unsupported_quantities:
             issues.append(
-                "Quantities not found in transcript: "
+                "Quantities not found in evidence: "
                 + ", ".join(unsupported_quantities)
             )
 
         unsupported_units = _find_unsupported_units(
-            instruction, transcript, language_code
+            instruction, evidence_sentence, language_code
         )
 
         if unsupported_units:
             issues.append(
-                "Measurement units not found in transcript: "
+                "Measurement units not found in evidence: "
                 + ", ".join(unsupported_units)
             )
 
         unsupported_conditions = (
             _find_unsupported_temporal_or_temperature_values(
-                instruction, transcript
+                instruction, evidence_sentence
             )
         )
 
         if unsupported_conditions:
-            # Avoid repeating values already reported as quantities.
             new_conditions = [
                 value
                 for value in unsupported_conditions
@@ -377,7 +363,7 @@ def validate_step_evidence(
 
             if new_conditions:
                 issues.append(
-                    "Numeric cooking conditions not found in transcript: "
+                    "Numeric cooking conditions not found in evidence: "
                     + ", ".join(new_conditions)
                 )
 

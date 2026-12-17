@@ -233,3 +233,26 @@ def test_invented_ingredient_needs_review():
     )
 
     assert result[0]["status"] != "supported"
+
+
+def test_duration_from_unrelated_sentence_is_not_accepted():
+    transcript = (
+        "Add washed rice to the cooking pot, "
+        "pour fresh water over it, stir gently, "
+        "and boil until completely soft. "
+        "Separately, wait for 20 minutes."
+    )
+
+    steps = [{
+        "step_number": 1,
+        "instruction": (
+            "Add washed rice to the cooking pot, "
+            "pour fresh water over it, stir gently, "
+            "and boil until completely soft for 20 minutes."
+        )
+    }]
+
+    result = validate_step_evidence(steps, transcript, "en-IN")
+
+    assert result[0]["evidence_score"] >= 0.80
+    assert result[0]["status"] != "supported"

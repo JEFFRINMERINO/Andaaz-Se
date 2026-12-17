@@ -1,9 +1,9 @@
-
+﻿
 import inspect
 from uuid import uuid4
 
 from schemas.recipe_schema import Recipe, Ingredient, RecipeStep
-from extraction.llm_provider import MockLLMProvider
+from extraction.provider_factory import get_configured_provider
 from extraction.evidence_validator import validate_recipe_evidence
 from extraction.step_evidence_validator import validate_step_evidence
 from extraction.ingredient_reconciler import reconcile_ingredients
@@ -25,7 +25,7 @@ def _generate_recipe_data(
         raise ValueError(f"Unsupported language code: {language_code}")
 
     if provider is None:
-        provider = MockLLMProvider()
+        provider = get_configured_provider()
 
     generate_method = provider.generate
     parameters = inspect.signature(generate_method).parameters
