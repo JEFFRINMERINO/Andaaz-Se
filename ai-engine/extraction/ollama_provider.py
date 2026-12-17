@@ -58,7 +58,7 @@ class OllamaProvider:
             "ta-IN": [
                 r"(?:கழுவ|அலச|தோல் நீக்க|நறுக்க|வெட்ட|"
                 r"அரைக்க|கலக்க|சேர்க்க|போட|காய்ச்ச|"
-                r"கொதிக்க|வறுக்க|வதக்க|வேகவைக்க|"
+                r"கொதிக்க|வறுக்க|வதக்க|வேகவைக்க|சமைக்க|"
                 r"பிசைய|கிளற|ஊற்ற|பரிமாற)"
             ],
 
@@ -82,53 +82,37 @@ class OllamaProvider:
         transcript: str,
         language_code: str = "en-IN"
     ) -> list:
+        """
+        Recover cooking steps from the original transcript.
+
+        The transcript is authoritative: an LLM may omit a valid
+        action sentence, so validation must not depend on the model's
+        returned step list for recall. Only complete source sentences
+        containing a recognized cooking action are retained, verbatim
+        and in their original order.
+
+        The `steps` argument is retained for API compatibility.
+        """
+
+        if not isinstance(transcript, str) or not transcript.strip():
+            return []
 
         source_sentences = self._split_source_sentences(transcript)
-
-        sentence_lookup = {
-            self._normalize_text(sentence): sentence
-            for sentence in source_sentences
-        }
 
         verified_steps = []
         used_sentences = set()
 
-        for step in steps:
+        for original_sentence in source_sentences:
+            original_sentence = original_sentence.strip()
 
-            if not isinstance(step, dict):
+            if not original_sentence:
                 continue
 
-            instruction = step.get("instruction")
+            normalized_source = self._normalize_text(original_sentence)
 
-            if not isinstance(instruction, str):
-                continue
-
-            instruction = instruction.strip()
-
-            if not instruction:
-                continue
-
-            normalized_instruction = self._normalize_text(
-                instruction
-            )
-
-            original_sentence = sentence_lookup.get(
-                normalized_instruction
-            )
-
-            # Reject sentences not copied from the transcript.
-            if original_sentence is None:
-                continue
-
-            normalized_source = self._normalize_text(
-                original_sentence
-            )
-
-            # Avoid duplicate cooking steps.
             if normalized_source in used_sentences:
                 continue
 
-            # Reject ingredient introductions and descriptions.
             if not self._contains_cooking_action(
                 original_sentence,
                 language_code
@@ -596,7 +580,7 @@ Follow these rules:
 
 3. Tamil cooking actions include:
    கழுவுதல், நறுக்குதல், அரைத்தல், கலக்குதல்,
-   சேர்த்தல், கொதிக்கவைத்தல், வேகவைத்தல்,
+   சேர்த்தல், கொதிக்கவைத்தல், வேகவைத்தல், சமைத்தல்,
    வறுத்தல், வதக்குதல் and கிளறுதல்.
 
 4. Hindi cooking actions include:

@@ -28,3 +28,17 @@ def test_ignore_non_cooking_sentences():
 
     assert len(steps) == 1
     assert steps[0].instruction == "Cook the dal until soft."
+
+
+def test_tamil_regression_extracts_washing_chopping_and_cooking_steps():
+    transcript = (
+        "முதலில் இரண்டு கப் அரிசியை நன்றாக கழுவவும். "
+        "இரண்டு தக்காளியை நறுக்கவும். "
+        "கொஞ்சம் உப்பு சேர்த்து அரிசி மென்மையாகும் வரை சமைக்கவும்."
+    )
+    steps = extract_steps(transcript, "ta-IN")
+    assert [step.instruction for step in steps] == [
+        "முதலில் இரண்டு கப் அரிசியை நன்றாக கழுவவும்.",
+        "இரண்டு தக்காளியை நறுக்கவும்.",
+        "கொஞ்சம் உப்பு சேர்த்து அரிசி மென்மையாகும் வரை சமைக்கவும்.",
+    ]

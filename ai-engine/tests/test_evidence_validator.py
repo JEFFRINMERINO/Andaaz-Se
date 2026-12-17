@@ -108,3 +108,83 @@ def test_rejects_rice_quantity_assigned_to_dal():
         ingredient_name="dal",
     )
     assert result["status"] == "unsupported"
+
+
+def test_numeric_quantity_matches_english_number_word_with_unit():
+    result = quantity_evidence(
+        "2", "cups", "First wash two cups of rice.",
+        ingredient_name="rice", language_code="en-IN",
+    )
+    assert result["status"] == "supported"
+
+
+def test_written_quantity_matches_numeric_digits():
+    result = quantity_evidence(
+        "two", None, "Add 2 tomatoes.",
+        ingredient_name="tomatoes", language_code="en-IN",
+    )
+    assert result["status"] == "supported"
+
+
+def test_quantity_and_unit_must_match_together():
+    result = quantity_evidence(
+        "2", "cups", "Add 2 tomatoes and 1 cup of rice.",
+        ingredient_name="rice", language_code="en-IN",
+    )
+    assert result["status"] == "unsupported"
+
+
+def test_quantity_from_another_ingredient_clause_is_not_accepted():
+    result = quantity_evidence(
+        "2", "cups", "Add 2 cups of water. Separately add rice.",
+        ingredient_name="rice", language_code="en-IN",
+    )
+    assert result["status"] == "unsupported"
+
+
+def test_approximate_quantity_some_remains_supported():
+    result = quantity_evidence(
+        "some", None, "Add some salt.",
+        ingredient_name="salt", language_code="en-IN",
+    )
+    assert result["status"] == "supported"
+
+
+def test_approximate_quantity_a_little_remains_supported():
+    result = quantity_evidence(
+        "a little", None, "Add a little turmeric.",
+        ingredient_name="turmeric", language_code="en-IN",
+    )
+    assert result["status"] == "supported"
+
+
+def test_unsupported_quantity_is_rejected():
+    result = quantity_evidence(
+        "3", "cups", "Add two cups of rice.",
+        ingredient_name="rice", language_code="en-IN",
+    )
+    assert result["status"] == "unsupported"
+
+
+def test_tamil_numeric_quantity_matches_tamil_number_word_and_inflected_ingredient():
+    result = quantity_evidence(
+        "2", "கப்", "முதலில் இரண்டு கப் அரிசியை கழுவவும்.",
+        ingredient_name="அரிசி", language_code="ta-IN",
+    )
+    assert result["status"] == "supported"
+
+
+def test_hindi_numeric_quantity_matches_hindi_number_word():
+    result = quantity_evidence(
+        "2", "कप", "दो कप चावल लें।",
+        ingredient_name="चावल", language_code="hi-IN",
+    )
+    assert result["status"] == "supported"
+
+
+def test_tamil_approximate_quantity_remains_supported():
+    result = quantity_evidence(
+        "கொஞ்சம்", None, "கொஞ்சம் உப்பு சேர்க்கவும்.",
+        ingredient_name="உப்பு", language_code="ta-IN",
+    )
+    assert result["status"] == "supported"

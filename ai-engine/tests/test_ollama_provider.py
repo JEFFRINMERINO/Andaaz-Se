@@ -117,3 +117,27 @@ def test_exact_quantity_remains_false():
     )
 
     assert result["ingredients"][0]["is_approximate"] is False
+
+
+def test_tamil_regression_keeps_washing_chopping_and_cooking_actions():
+    provider = OllamaProvider()
+    transcript = (
+        "முதலில் இரண்டு கப் அரிசியை நன்றாக கழுவவும். "
+        "இரண்டு தக்காளியை நறுக்கவும். "
+        "கொஞ்சம் உப்பு சேர்த்து அரிசி மென்மையாகும் வரை சமைக்கவும்."
+    )
+    # Simulate Qwen omitting the first valid action (washing rice).
+    source_steps = [
+        {"step_number": 1, "instruction": "இரண்டு தக்காளியை நறுக்கவும்."},
+        {"step_number": 2, "instruction": "கொஞ்சம் உப்பு சேர்த்து அரிசி மென்மையாகும் வரை சமைக்கவும்."},
+    ]
+
+    verified = provider._validate_steps_against_transcript(
+        source_steps, transcript, "ta-IN"
+    )
+
+    assert [step["instruction"] for step in verified] == [
+        "முதலில் இரண்டு கப் அரிசியை நன்றாக கழுவவும்.",
+        "இரண்டு தக்காளியை நறுக்கவும்.",
+        "கொஞ்சம் உப்பு சேர்த்து அரிசி மென்மையாகும் வரை சமைக்கவும்.",
+    ]

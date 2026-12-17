@@ -256,3 +256,18 @@ def test_duration_from_unrelated_sentence_is_not_accepted():
 
     assert result[0]["evidence_score"] >= 0.80
     assert result[0]["status"] != "supported"
+
+
+def test_tamil_regression_steps_have_source_evidence():
+    transcript = (
+        "முதலில் இரண்டு கப் அரிசியை நன்றாக கழுவவும். "
+        "இரண்டு தக்காளியை நறுக்கவும். "
+        "கொஞ்சம் உப்பு சேர்த்து அரிசி மென்மையாகும் வரை சமைக்கவும்."
+    )
+    steps = [
+        {"step_number": 1, "instruction": "முதலில் இரண்டு கப் அரிசியை நன்றாக கழுவவும்."},
+        {"step_number": 2, "instruction": "இரண்டு தக்காளியை நறுக்கவும்."},
+        {"step_number": 3, "instruction": "கொஞ்சம் உப்பு சேர்த்து அரிசி மென்மையாகும் வரை சமைக்கவும்."},
+    ]
+    result = validate_step_evidence(steps, transcript, "ta-IN")
+    assert all(item["status"] == "supported" for item in result)

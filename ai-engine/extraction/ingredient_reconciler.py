@@ -9,6 +9,9 @@ from multilingual.quantity_dictionary import (
 )
 
 
+TAMIL_CASE_SUFFIXES = ("யை", "ஐ", "க்கு", "இல்", "இன்", "ஆல்", "உடன்")
+
+
 CONTEXT_SEPARATORS = {
     "en-IN": r"\b(?:and)\b",
     "ta-IN": r"(?:மற்றும்)",
@@ -37,7 +40,15 @@ def _find_alias_matches(text: str, language_code: str):
         aliases = translations.get(language_code, []) + [canonical_name]
 
         for alias in sorted(set(aliases), key=len, reverse=True):
-            pattern = r"(?<!\w)" + re.escape(alias) + r"(?!\w)"
+            suffix = ""
+            if language_code == "ta-IN":
+                suffix = "(?:" + "|".join(
+                    re.escape(item) for item in TAMIL_CASE_SUFFIXES
+                ) + ")?"
+            pattern = (
+                r"(?<!\w)(?P<alias>" + re.escape(alias) + ")"
+                + suffix + r"(?!\w)"
+            )
 
             for match in re.finditer(
                 pattern, text, flags=re.IGNORECASE
@@ -69,6 +80,16 @@ def _get_local_context(
 ) -> str:
     """Get the text immediately preceding an ingredient occurrence."""
     preceding_text = transcript[:ingredient_position]
+
+    # Do not borrow a previous ingredient's quantity. For example, in
+    # "some salt, then cook rice", the word "some" belongs to salt,
+    # not to the later rice mention. Start after the nearest prior
+    # ingredient mention before applying punctuation/conjunction rules.
+    prior_ingredients = _find_alias_matches(
+        preceding_text, language_code
+    )
+    if prior_ingredients:
+        preceding_text = preceding_text[prior_ingredients[-1][1]:]
 
     separators = [
         r"[,;.!?।॥\n]",
@@ -207,8 +228,10 @@ def _fill_missing_fields(
     if ingredient.get("unit") is None:
         ingredient["unit"] = recovered["unit"]
 
-    if recovered["is_approximate"]:
-        ingredient["is_approximate"] = True
+    # The transcript is the source of truth for exact vs approximate
+    # classification whenever a quantity was recovered from this occurrence.
+    if recovered["quantity"] is not None:
+        ingredient["is_approximate"] = recovered["is_approximate"]
 
 
 def _group_transcript_items(items: list) -> list:
@@ -296,7 +319,7 @@ def reconcile_ingredients(
 
         transcript_items.append({
             "canonical_name": canonical_name,
-            "name": match.group(),
+            "name": match.group("alias"),
             "quantity": recovered["quantity"],
             "unit": recovered["unit"],
             "is_approximate": recovered["is_approximate"],
