@@ -1,0 +1,1100 @@
+{
+  "cur_si_bf_01": {
+    "recipe_name": "Masala Dosa",
+    "image_url": "/images/recipes/cur_si_bf_01.webp",
+    "image_source": "generated_original",
+    "license": "Original generated artwork for Andaaz Se",
+    "author": "Andaaz Se AI Image Generator",
+    "source_page": null
+  },
+  "hero-feast": {
+    "recipe_name": "hero",
+    "image_url": "/images/hero-feast.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Vegetarian Curry.jpeg",
+    "license": "CC BY 2.0",
+    "author": "GracinhaMarco Abundo",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Vegetarian_Curry.jpeg",
+    "size_bytes": 60448
+  },
+  "fallback-plate": {
+    "recipe_name": "fallback",
+    "image_url": "/images/fallback-plate.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Potatoes, chickpeas, and onions in tomato sauce with Indian spices - Massachusetts.jpg",
+    "license": "CC0",
+    "author": "Daderot",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Potatoes,_chickpeas,_and_onions_in_tomato_sauce_with_Indian_spices_-_Massachusetts.jpg",
+    "size_bytes": 259818
+  },
+  "cur_si_bf_02": {
+    "recipe_name": "இட்லி",
+    "image_url": "/images/recipes/cur_si_bf_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Idli Sambar.JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "Soumya dey at English Wikipedia",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Idli_Sambar.JPG",
+    "size_bytes": 105456
+  },
+  "cur_si_bf_03": {
+    "recipe_name": "Ven Pongal",
+    "image_url": "/images/recipes/cur_si_bf_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Ven pongal with sambar and chutney.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Shafana jasmine",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ven_pongal_with_sambar_and_chutney.jpg",
+    "size_bytes": 120514
+  },
+  "cur_si_ln_01": {
+    "recipe_name": "காய்கறி சாம்பார்",
+    "image_url": "/images/recipes/cur_si_ln_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Pumpkin sambar.JPG",
+    "license": "CC BY-SA 4.0",
+    "author": "Kalaiselvi Murugesan",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Pumpkin_sambar.JPG",
+    "size_bytes": 73468
+  },
+  "cur_si_ln_02": {
+    "recipe_name": "Kerala Avial",
+    "image_url": "/images/recipes/cur_si_ln_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Ayiyal.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Samphotography",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ayiyal.jpg",
+    "size_bytes": 114590
+  },
+  "cur_si_ln_03": {
+    "recipe_name": "Andhra Chicken Curry",
+    "image_url": "/images/recipes/cur_si_ln_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Chettinad_Chicken_Fry-Home-AndhraPradesh-005.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "M N Swarna",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chettinad_Chicken_Fry-Home-AndhraPradesh-005.jpg",
+    "size_bytes": 236396
+  },
+  "cur_si_dn_01": {
+    "recipe_name": "Appam with Coconut Stew",
+    "image_url": "/images/recipes/cur_si_dn_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Appam - அப்பம்.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "VinPrasad",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Appam_-_%E0%AE%85%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%AE%E0%AF%8D.jpg",
+    "size_bytes": 162730
+  },
+  "cur_si_dn_02": {
+    "recipe_name": "Malabar Parotta and Salna",
+    "image_url": "/images/recipes/cur_si_dn_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Malabar Porotta (cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Praveen",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Malabar_Porotta_(cropped).jpg",
+    "size_bytes": 98248
+  },
+  "cur_si_dn_03": {
+    "recipe_name": "தக்காளி ரசம்",
+    "image_url": "/images/recipes/cur_si_dn_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Rasam.JPG",
+    "license": "Public domain",
+    "author": "Miansari66",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Rasam.JPG",
+    "size_bytes": 110470
+  },
+  "cur_si_sn_01": {
+    "recipe_name": "Medu Vada",
+    "image_url": "/images/recipes/cur_si_sn_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Medu Vada.JPG",
+    "license": "CC BY-SA 4.0",
+    "author": "Lubnakarim06",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Medu_Vada.JPG",
+    "size_bytes": 120828
+  },
+  "cur_si_sn_02": {
+    "recipe_name": "Punugulu",
+    "image_url": "/images/recipes/cur_si_sn_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Punugulu1.JPG",
+    "license": "CC BY-SA 4.0",
+    "author": "Balajijagadesh",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Punugulu1.JPG",
+    "size_bytes": 112414
+  },
+  "cur_si_sn_03": {
+    "recipe_name": "மசால் வடை",
+    "image_url": "/images/recipes/cur_si_sn_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Uzhunnu Vada and Parippu Vada.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Vis M",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Uzhunnu_Vada_and_Parippu_Vada.jpg",
+    "size_bytes": 71648
+  },
+  "cur_si_sw_01": {
+    "recipe_name": "சர்க்கரை பொங்கல்",
+    "image_url": "/images/recipes/cur_si_sw_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Pongal fest.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Saral Shots",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Pongal_fest.jpg",
+    "size_bytes": 59572
+  },
+  "cur_si_sw_02": {
+    "recipe_name": "Mysore Pak",
+    "image_url": "/images/recipes/cur_si_sw_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Mysore pak.jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "Charles Haynes",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mysore_pak.jpg",
+    "size_bytes": 30784
+  },
+  "cur_si_sw_03": {
+    "recipe_name": "Ada Pradhaman",
+    "image_url": "/images/recipes/cur_si_sw_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:അടപ്രഥമൻ.JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "Noble P. Abraham (നോബിൾ പി. ഏബ്രഹാം)",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E0%B4%85%E0%B4%9F%E0%B4%AA%E0%B5%8D%E0%B4%B0%E0%B4%A5%E0%B4%AE%E0%B5%BB.JPG",
+    "size_bytes": 81100
+  },
+  "cur_si_bv_01": {
+    "recipe_name": "South Indian Filter Coffee",
+    "image_url": "/images/recipes/cur_si_bv_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Filter kaapi.JPG",
+    "license": "CC BY-SA 4.0",
+    "author": "Vallari.a",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Filter_kaapi.JPG",
+    "size_bytes": 25866
+  },
+  "cur_si_bv_02": {
+    "recipe_name": "பானகம்",
+    "image_url": "/images/recipes/cur_si_bv_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Panagam picture.JPG",
+    "license": "CC BY-SA 4.0",
+    "author": "Nithyasrm",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Panagam_picture.JPG",
+    "size_bytes": 62580
+  },
+  "cur_si_bv_03": {
+    "recipe_name": "Neer Mor",
+    "image_url": "/images/recipes/cur_si_bv_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Mint lassi.jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "Nitin",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mint_lassi.jpg",
+    "size_bytes": 112518
+  },
+  "cur_si_pk_01": {
+    "recipe_name": "Avakaya Mango Pickle",
+    "image_url": "/images/recipes/cur_si_pk_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Mango pickle2.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "BHAVAPRIYA J U",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mango_pickle2.jpg",
+    "size_bytes": 136706
+  },
+  "cur_si_pk_02": {
+    "recipe_name": "எலுமிச்சை ஊறுகாய்",
+    "image_url": "/images/recipes/cur_si_pk_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Lemon_Pickle.jpg",
+    "license": "Public domain",
+    "author": "Webaware",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Lemon_Pickle.jpg",
+    "size_bytes": 38800
+  },
+  "cur_si_pk_03": {
+    "recipe_name": "Nellikai Pickle",
+    "image_url": "/images/recipes/cur_si_pk_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Mangopickle.jpg",
+    "license": "Public domain",
+    "author": "MrAngryEyes at English Wikipedia",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mangopickle.jpg",
+    "size_bytes": 73182
+  },
+  "cur_si_ch_01": {
+    "recipe_name": "தேங்காய் சட்னி",
+    "image_url": "/images/recipes/cur_si_ch_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Coconut Chutney - Home Made.JPG",
+    "license": "CC BY-SA 4.0",
+    "author": "Mailz2kumar",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Coconut_Chutney_-_Home_Made.JPG",
+    "size_bytes": 123812
+  },
+  "cur_si_ch_02": {
+    "recipe_name": "Andhra Gongura Chutney",
+    "image_url": "/images/recipes/cur_si_ch_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Vegetarian Andhra Meal.jpg",
+    "license": "CC BY 2.0",
+    "author": "PriyaBooks",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Vegetarian_Andhra_Meal.jpg",
+    "size_bytes": 141374
+  },
+  "cur_si_ch_03": {
+    "recipe_name": "Allam Pachadi",
+    "image_url": "/images/recipes/cur_si_ch_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Mango Ginger Chammanthi by Manoj Karingamadathil.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Manojk",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mango_Ginger_Chammanthi_by_Manoj_Karingamadathil.jpg",
+    "size_bytes": 162128
+  },
+  "cur_si_fs_01": {
+    "recipe_name": "Pulihora",
+    "image_url": "/images/recipes/cur_si_fs_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Pulihara.JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "KALX999",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Pulihara.JPG",
+    "size_bytes": 137106
+  },
+  "cur_si_fs_02": {
+    "recipe_name": "கொழுக்கட்டை",
+    "image_url": "/images/recipes/cur_si_fs_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Kozhukkatta-shraddha.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "The9Man",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Kozhukkatta-shraddha.jpg",
+    "size_bytes": 92012
+  },
+  "cur_si_fs_03": {
+    "recipe_name": "Obbattu",
+    "image_url": "/images/recipes/cur_si_fs_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Puran Poli.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Rambhade",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Puran_Poli.jpg",
+    "size_bytes": 33724
+  },
+  "cur_ni_bf_01": {
+    "recipe_name": "आलू का पराठा",
+    "image_url": "/images/recipes/cur_ni_bf_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Triangle paratha (cropped).JPG",
+    "license": "CC BY-SA 4.0",
+    "author": "Nithyasrm",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Triangle_paratha_(cropped).JPG",
+    "size_bytes": 92840
+  },
+  "cur_ni_bf_02": {
+    "recipe_name": "Chole Bhature",
+    "image_url": "/images/recipes/cur_ni_bf_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Chole Bhature from Nagpur.JPG",
+    "license": "CC BY-SA 4.0",
+    "author": "Dheerajk88",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chole_Bhature_from_Nagpur.JPG",
+    "size_bytes": 53250
+  },
+  "cur_ni_bf_03": {
+    "recipe_name": "Bedmi Poori and Aloo Sabzi",
+    "image_url": "/images/recipes/cur_ni_bf_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Fluffy Poori (cropped).JPG",
+    "license": "CC BY-SA 4.0",
+    "author": "Vidyascooking",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fluffy_Poori_(cropped).JPG",
+    "size_bytes": 106882
+  },
+  "cur_ni_ln_01": {
+    "recipe_name": "दाल तड़का",
+    "image_url": "/images/recipes/cur_ni_ln_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Dal Tadka-Delhi.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "AugustineKajur",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dal_Tadka-Delhi.jpg",
+    "size_bytes": 96938
+  },
+  "cur_ni_ln_02": {
+    "recipe_name": "Rajma Chawal",
+    "image_url": "/images/recipes/cur_ni_ln_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Rajma Masala (32081557778).jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "Gaurav Nemade",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Rajma_Masala_(32081557778).jpg",
+    "size_bytes": 106890
+  },
+  "cur_ni_ln_03": {
+    "recipe_name": "Kadhi Pakora",
+    "image_url": "/images/recipes/cur_ni_ln_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Kadhi Pakora.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Ams4wiki",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Kadhi_Pakora.jpg",
+    "size_bytes": 100844
+  },
+  "cur_ni_dn_01": {
+    "recipe_name": "Palak Paneer",
+    "image_url": "/images/recipes/cur_ni_dn_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Palakpaneer Rayagada Odisha 0009.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Lopanayak",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Palakpaneer_Rayagada_Odisha_0009.jpg",
+    "size_bytes": 170070
+  },
+  "cur_ni_dn_02": {
+    "recipe_name": "रोहन जोश स्टाइल मटन करी",
+    "image_url": "/images/recipes/cur_ni_dn_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Rogan Josh Kashmiri.jpg",
+    "license": "CC BY 3.0",
+    "author": "Spice Eats",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Rogan_Josh_Kashmiri.jpg",
+    "size_bytes": 86802
+  },
+  "cur_ni_dn_03": {
+    "recipe_name": "Butter Chicken",
+    "image_url": "/images/recipes/cur_ni_dn_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Butter_Chicken_&_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Yuvraj Singh 97",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg",
+    "size_bytes": 146794
+  },
+  "cur_ni_sn_01": {
+    "recipe_name": "Punjabi Samosa",
+    "image_url": "/images/recipes/cur_ni_sn_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Samosas, snack food at Wikipedia's 16th Birthday celebration in Chittagong (01).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Moheen Reeyad",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Samosas,_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_(01).jpg",
+    "size_bytes": 195204
+  },
+  "cur_ni_sn_02": {
+    "recipe_name": "Aloo Tikki Chaat",
+    "image_url": "/images/recipes/cur_ni_sn_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Aloo Tikki served with chutneys.jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "Raveesh Vyas from [Ahmedabad, Noida], India",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Aloo_Tikki_served_with_chutneys.jpg",
+    "size_bytes": 185246
+  },
+  "cur_ni_sn_03": {
+    "recipe_name": "दही भल्ला",
+    "image_url": "/images/recipes/cur_ni_sn_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Dahi bhalla or dahi wada or dahi bada.PNG",
+    "license": "CC BY-SA 4.0",
+    "author": "Akshay Sanjay Agrawal",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dahi_bhalla_or_dahi_wada_or_dahi_bada.PNG",
+    "size_bytes": 53282
+  },
+  "cur_ni_sw_01": {
+    "recipe_name": "गाजर का हलवा",
+    "image_url": "/images/recipes/cur_ni_sw_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Cuisine (268) 44.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "AmanAgrahari01",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Cuisine_(268)_44.jpg",
+    "size_bytes": 72230
+  },
+  "cur_ni_sw_02": {
+    "recipe_name": "Gulab Jamun",
+    "image_url": "/images/recipes/cur_ni_sw_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Gulab-jamun-wallpaper-1.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Sapra5379",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Gulab-jamun-wallpaper-1.jpg",
+    "size_bytes": 28528
+  },
+  "cur_ni_sw_03": {
+    "recipe_name": "Rice Kheer",
+    "image_url": "/images/recipes/cur_ni_sw_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Kheer.jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "stu spivack",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Kheer.jpg",
+    "size_bytes": 32678
+  },
+  "cur_ni_bv_01": {
+    "recipe_name": "Punjabi Sweet Lassi",
+    "image_url": "/images/recipes/cur_ni_bv_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Salt lassi.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Raksanand",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Salt_lassi.jpg",
+    "size_bytes": 46186
+  },
+  "cur_ni_bv_02": {
+    "recipe_name": "मसाला चाय",
+    "image_url": "/images/recipes/cur_ni_bv_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Chai In Sakora.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Dadhichbittu007",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chai_In_Sakora.jpg",
+    "size_bytes": 35532
+  },
+  "cur_ni_bv_03": {
+    "recipe_name": "Aam Panna",
+    "image_url": "/images/recipes/cur_ni_bv_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Keri Ka Sharbat.JPG",
+    "license": "CC0",
+    "author": "Miansari66",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Keri_Ka_Sharbat.JPG",
+    "size_bytes": 50996
+  },
+  "cur_ni_pk_01": {
+    "recipe_name": "Punjabi Aam Ka Achar",
+    "image_url": "/images/recipes/cur_ni_pk_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Gujarati sweet and spicy mango pickle, photo taken on January 14, 2024.jpg",
+    "license": "CC0",
+    "author": "Billjones94",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Gujarati_sweet_and_spicy_mango_pickle,_photo_taken_on_January_14,_2024.jpg",
+    "size_bytes": 116024
+  },
+  "cur_ni_pk_02": {
+    "recipe_name": "गाजर मूली का अचार",
+    "image_url": "/images/recipes/cur_ni_pk_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Mixed Pickles (9370-72).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Raimond Spekking",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mixed_Pickles_(9370-72).jpg",
+    "size_bytes": 66648
+  },
+  "cur_ni_pk_03": {
+    "recipe_name": "Stuffed Red Chilli Pickle",
+    "image_url": "/images/recipes/cur_ni_pk_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Ripened red stuffed chilli pickle - Banaras Lal Bharwamirch Aachaar.jpg",
+    "license": "CC0",
+    "author": "Dinesh Chaubey",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ripened_red_stuffed_chilli_pickle_-_Banaras_Lal_Bharwamirch_Aachaar.jpg",
+    "size_bytes": 117800
+  },
+  "cur_ni_ch_01": {
+    "recipe_name": "Pudina Dhaniya Chutney",
+    "image_url": "/images/recipes/cur_ni_ch_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Chutneykarnataka.jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "Charles Haynes",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chutneykarnataka.jpg",
+    "size_bytes": 55214
+  },
+  "cur_ni_ch_02": {
+    "recipe_name": "इमली की मीठी चटनी",
+    "image_url": "/images/recipes/cur_ni_ch_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Kul-Sweet Potato-Aubergine-Bori Chutney - 2.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Sarkar Sayantan",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Kul-Sweet_Potato-Aubergine-Bori_Chutney_-_2.jpg",
+    "size_bytes": 59344
+  },
+  "cur_ni_ch_03": {
+    "recipe_name": "Rajasthani Lehsun Chutney",
+    "image_url": "/images/recipes/cur_ni_ch_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:South_Indian_garlic_chutney.png",
+    "license": "CC BY-SA 4.0",
+    "author": "Nithyasrm",
+    "source_page": "https://commons.wikimedia.org/wiki/File:South_Indian_garlic_chutney.png",
+    "size_bytes": 54764
+  },
+  "cur_ni_fs_01": {
+    "recipe_name": "Gujiya",
+    "image_url": "/images/recipes/cur_ni_fs_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Gujhia.JPG",
+    "license": "CC BY 3.0",
+    "author": "Sanjeevdwivedi",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Gujhia.JPG",
+    "size_bytes": 73168
+  },
+  "cur_ni_fs_02": {
+    "recipe_name": "थंडाई",
+    "image_url": "/images/recipes/cur_ni_fs_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Thandai (Spiced Indian Milk Drink).JPG",
+    "license": "CC BY-SA 4.0",
+    "author": "Aparna Balasubramanian",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Thandai_(Spiced_Indian_Milk_Drink).JPG",
+    "size_bytes": 73314
+  },
+  "cur_ni_fs_03": {
+    "recipe_name": "Pindi Chana",
+    "image_url": "/images/recipes/cur_ni_fs_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Chana masala.jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "Simon Law (sfllaw) from Montréal, QC, Canada",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chana_masala.jpg",
+    "size_bytes": 110138
+  },
+  "cur_ei_bf_01": {
+    "recipe_name": "Luchi and Cholar Dal",
+    "image_url": "/images/recipes/cur_ei_bf_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Puri - Digha - East Midnapore - 2015-05-03 9778.JPG",
+    "license": "CC BY 3.0",
+    "author": "Biswarup Ganguly",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Puri_-_Digha_-_East_Midnapore_-_2015-05-03_9778.JPG",
+    "size_bytes": 63334
+  },
+  "cur_ei_bf_02": {
+    "recipe_name": "Chire Bhaja Poha",
+    "image_url": "/images/recipes/cur_ei_bf_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Poha.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Sanjay Acharya, aka Sanjay ach at en.wikipedia",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Poha.jpg",
+    "size_bytes": 66746
+  },
+  "cur_ei_bf_03": {
+    "recipe_name": "लिट्टी चोखा",
+    "image_url": "/images/recipes/cur_ei_bf_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Litti Chokha 2.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Eddie Stann",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Litti_Chokha_2.jpg",
+    "size_bytes": 62084
+  },
+  "cur_ei_ln_01": {
+    "recipe_name": "Shorshe Ilish",
+    "image_url": "/images/recipes/cur_ei_ln_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:ঐতিহ্যবাহী সর্ষে ইলিশ.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "রিজওয়ান আহমেদ",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E0%A6%90%E0%A6%A4%E0%A6%BF%E0%A6%B9%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%BE%E0%A6%B9%E0%A7%80_%E0%A6%B8%E0%A6%B0%E0%A7%8D%E0%A6%B7%E0%A7%87_%E0%A6%87%E0%A6%B2%E0%A6%BF%E0%A6%B6.jpg",
+    "size_bytes": 286654
+  },
+  "cur_ei_ln_02": {
+    "recipe_name": "Aloo Posto",
+    "image_url": "/images/recipes/cur_ei_ln_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Aloo Posto.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "SDBeast",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Aloo_Posto.jpg",
+    "size_bytes": 74162
+  },
+  "cur_ei_ln_03": {
+    "recipe_name": "Odia Dalma",
+    "image_url": "/images/recipes/cur_ei_ln_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Traditional Odial Lunch Thali.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Swetapadma07",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Traditional_Odial_Lunch_Thali.jpg",
+    "size_bytes": 132640
+  },
+  "cur_ei_dn_01": {
+    "recipe_name": "Kosha Mangsho",
+    "image_url": "/images/recipes/cur_ei_dn_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Bengali Mutton Curry.JPG",
+    "license": "CC BY-SA 4.0",
+    "author": "Kajori.p",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bengali_Mutton_Curry.JPG",
+    "size_bytes": 55720
+  },
+  "cur_ei_dn_02": {
+    "recipe_name": "Chingri Malai Curry",
+    "image_url": "/images/recipes/cur_ei_dn_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Grøntsager og tigerrejer i rød karry (4477230448).jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "cyclonebill from Copenhagen, Denmark",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Gr%C3%B8ntsager_og_tigerrejer_i_r%C3%B8d_karry_(4477230448).jpg",
+    "size_bytes": 39768
+  },
+  "cur_ei_dn_03": {
+    "recipe_name": "Dhokar Dalna",
+    "image_url": "/images/recipes/cur_ei_dn_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Bengali vegetarian thali.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Marajozkee",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bengali_vegetarian_thali.jpg",
+    "size_bytes": 170878
+  },
+  "cur_ei_sn_01": {
+    "recipe_name": "Jhal Muri",
+    "image_url": "/images/recipes/cur_ei_sn_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:ঢাকার ফুটপাতের ঝালমুড়ি.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Johirpro",
+    "source_page": "https://commons.wikimedia.org/wiki/File:%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%B0_%E0%A6%AB%E0%A7%81%E0%A6%9F%E0%A6%AA%E0%A6%BE%E0%A6%A4%E0%A7%87%E0%A6%B0_%E0%A6%9D%E0%A6%BE%E0%A6%B2%E0%A6%AE%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A6%BF.jpg",
+    "size_bytes": 151830
+  },
+  "cur_ei_sn_02": {
+    "recipe_name": "Beguni",
+    "image_url": "/images/recipes/cur_ei_sn_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Beguni.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Ferdous",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Beguni.jpg",
+    "size_bytes": 63012
+  },
+  "cur_ei_sn_03": {
+    "recipe_name": "Peera Ghugni",
+    "image_url": "/images/recipes/cur_ei_sn_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Ghugni.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Notoutofthebox",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ghugni.jpg",
+    "size_bytes": 55854
+  },
+  "cur_ei_sw_01": {
+    "recipe_name": "Rasgulla",
+    "image_url": "/images/recipes/cur_ei_sw_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Bengali Sponge Roshogolla in date palm jaggery syrup.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Prianxi",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bengali_Sponge_Roshogolla_in_date_palm_jaggery_syrup.jpg",
+    "size_bytes": 36568
+  },
+  "cur_ei_sw_02": {
+    "recipe_name": "Sandesh",
+    "image_url": "/images/recipes/cur_ei_sw_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Sandesh 3.jpg",
+    "license": "CC0",
+    "author": "Miansari66",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Sandesh_3.jpg",
+    "size_bytes": 122026
+  },
+  "cur_ei_sw_03": {
+    "recipe_name": "Chhena Poda",
+    "image_url": "/images/recipes/cur_ei_sw_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Chenapoda.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Subhahish Panigahi",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chenapoda.jpg",
+    "size_bytes": 203214
+  },
+  "cur_ei_bv_01": {
+    "recipe_name": "Aam Pora Shorbot",
+    "image_url": "/images/recipes/cur_ei_bv_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Aam Panna (Kairi cha Panha).JPG",
+    "license": "CC BY-SA 4.0",
+    "author": "Rahul Patil",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Aam_Panna_(Kairi_cha_Panha).JPG",
+    "size_bytes": 78678
+  },
+  "cur_ei_bv_02": {
+    "recipe_name": "Gondhoraj Ghol",
+    "image_url": "/images/recipes/cur_ei_bv_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Mattha.jpg",
+    "license": "Public domain",
+    "author": "Mowglee",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mattha.jpg",
+    "size_bytes": 34766
+  },
+  "cur_ei_bv_03": {
+    "recipe_name": "सत्तू का नमकीन शरबत",
+    "image_url": "/images/recipes/cur_ei_bv_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Jal_Jeera.JPG",
+    "license": "CC0",
+    "author": "Miansari66",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Jal_Jeera.JPG",
+    "size_bytes": 43568
+  },
+  "cur_ei_pk_01": {
+    "recipe_name": "Aamer Achar",
+    "image_url": "/images/recipes/cur_ei_pk_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Aavakaaya...Mango pickle and its container.JPG",
+    "license": "CC BY-SA 4.0",
+    "author": "Bhaskaranaidu",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Aavakaaya...Mango_pickle_and_its_container.JPG",
+    "size_bytes": 74902
+  },
+  "cur_ei_pk_02": {
+    "recipe_name": "Kuler Achar",
+    "image_url": "/images/recipes/cur_ei_pk_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Chilli_pickle_in_a_plate_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Suyash.dwivedi",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chilli_pickle_in_a_plate_2.jpg",
+    "size_bytes": 108276
+  },
+  "cur_ei_pk_03": {
+    "recipe_name": "Tetuler Achar",
+    "image_url": "/images/recipes/cur_ei_pk_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Indian pickles.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Suditree",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Indian_pickles.jpg",
+    "size_bytes": 214628
+  },
+  "cur_ei_ch_01": {
+    "recipe_name": "Tomato Khejur Chutney",
+    "image_url": "/images/recipes/cur_ei_ch_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Tomato_Chutney.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Shashimangu",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Tomato_Chutney.jpg",
+    "size_bytes": 352106
+  },
+  "cur_ei_ch_02": {
+    "recipe_name": "Kancha Aam Chutney",
+    "image_url": "/images/recipes/cur_ei_ch_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Unripe Mango Chutney - Kolkata 2011-02-23 1714.JPG",
+    "license": "CC BY 3.0",
+    "author": "Biswarup Ganguly",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Unripe_Mango_Chutney_-_Kolkata_2011-02-23_1714.JPG",
+    "size_bytes": 134696
+  },
+  "cur_ei_ch_03": {
+    "recipe_name": "Assamese Til Chutney",
+    "image_url": "/images/recipes/cur_ei_ch_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Indian hotel breakfast plate with poha, puri, chole masala, bonda, and coconut chutney in Kochi, India 01.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Dev Jadiya",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Indian_hotel_breakfast_plate_with_poha,_puri,_chole_masala,_bonda,_and_coconut_chutney_in_Kochi,_India_01.jpg",
+    "size_bytes": 163610
+  },
+  "cur_ei_fs_01": {
+    "recipe_name": "Patishapta Pitha",
+    "image_url": "/images/recipes/cur_ei_fs_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Patishapta with Kheer 04.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Indrajit Das",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Patishapta_with_Kheer_04.jpg",
+    "size_bytes": 133778
+  },
+  "cur_ei_fs_02": {
+    "recipe_name": "Basanti Pulao",
+    "image_url": "/images/recipes/cur_ei_fs_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Basanti Pulao.jpg",
+    "license": "CC0",
+    "author": "Iamnazmussakib",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Basanti_Pulao.jpg",
+    "size_bytes": 36644
+  },
+  "cur_ei_fs_03": {
+    "recipe_name": "Khichuri Bhog",
+    "image_url": "/images/recipes/cur_ei_fs_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Dall Khichdi.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Rpande",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dall_Khichdi.jpg",
+    "size_bytes": 37708
+  },
+  "cur_wi_bf_01": {
+    "recipe_name": "Kanda Poha",
+    "image_url": "/images/recipes/cur_wi_bf_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Kanda Poha-Diu-DSC003.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Mahi Gajwani",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Kanda_Poha-Diu-DSC003.jpg",
+    "size_bytes": 76094
+  },
+  "cur_wi_bf_02": {
+    "recipe_name": "Methi Thepla",
+    "image_url": "/images/recipes/cur_wi_bf_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Thepla main.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Rocky231293",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Thepla_main.jpg",
+    "size_bytes": 129940
+  },
+  "cur_wi_bf_03": {
+    "recipe_name": "Misal Pav",
+    "image_url": "/images/recipes/cur_wi_bf_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Kolhapuri Misal Pav.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Ankushkr2020",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Kolhapuri_Misal_Pav.jpg",
+    "size_bytes": 86536
+  },
+  "cur_wi_ln_01": {
+    "recipe_name": "Gujarati Dal",
+    "image_url": "/images/recipes/cur_wi_ln_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Gujrati Thali.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Bheem3",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Gujrati_Thali.jpg",
+    "size_bytes": 92008
+  },
+  "cur_wi_ln_02": {
+    "recipe_name": "दाल बाटी चूरमा",
+    "image_url": "/images/recipes/cur_wi_ln_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:DalBati.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Niranjan.gohane",
+    "source_page": "https://commons.wikimedia.org/wiki/File:DalBati.jpg",
+    "size_bytes": 105780
+  },
+  "cur_wi_ln_03": {
+    "recipe_name": "Goan Fish Curry",
+    "image_url": "/images/recipes/cur_wi_ln_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Fish-curry-rice, Goan-style 01.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Fredericknoronha",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fish-curry-rice,_Goan-style_01.jpg",
+    "size_bytes": 80518
+  },
+  "cur_wi_dn_01": {
+    "recipe_name": "Undhiyu",
+    "image_url": "/images/recipes/cur_wi_dn_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Undhiyu.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Jatan1992",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Undhiyu.jpg",
+    "size_bytes": 135884
+  },
+  "cur_wi_dn_02": {
+    "recipe_name": "Pithla Bhakri",
+    "image_url": "/images/recipes/cur_wi_dn_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Bhakri 1.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Hemal0105",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bhakri_1.jpg",
+    "size_bytes": 131774
+  },
+  "cur_wi_dn_03": {
+    "recipe_name": "Gatte Ki Sabzi",
+    "image_url": "/images/recipes/cur_wi_dn_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Gatte ki sabzi served with aamras and garlic chutney.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Kanikatwl",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Gatte_ki_sabzi_served_with_aamras_and_garlic_chutney.jpg",
+    "size_bytes": 70718
+  },
+  "cur_wi_sn_01": {
+    "recipe_name": "Khaman Dhokla",
+    "image_url": "/images/recipes/cur_wi_sn_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:SPECIAL_SURATI_KHAMAN.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Devmanoj",
+    "source_page": "https://commons.wikimedia.org/wiki/File:SPECIAL_SURATI_KHAMAN.jpg",
+    "size_bytes": 71180
+  },
+  "cur_wi_sn_02": {
+    "recipe_name": "Vada Pav",
+    "image_url": "/images/recipes/cur_wi_sn_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Vada Pav-Indian street food.JPG",
+    "license": "CC BY-SA 4.0",
+    "author": "Rutvi Mistry",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Vada_Pav-Indian_street_food.JPG",
+    "size_bytes": 40536
+  },
+  "cur_wi_sn_03": {
+    "recipe_name": "Khandvi",
+    "image_url": "/images/recipes/cur_wi_sn_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Khandvi (10497367994).jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "Devika",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Khandvi_(10497367994).jpg",
+    "size_bytes": 26426
+  },
+  "cur_wi_sw_01": {
+    "recipe_name": "Mohanthal",
+    "image_url": "/images/recipes/cur_wi_sw_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Mohanthal1.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Dkgohil",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mohanthal1.jpg",
+    "size_bytes": 79814
+  },
+  "cur_wi_sw_02": {
+    "recipe_name": "Shrikhand",
+    "image_url": "/images/recipes/cur_wi_sw_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Shrikhand london kastoori.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Secretlondon",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Shrikhand_london_kastoori.jpg",
+    "size_bytes": 109098
+  },
+  "cur_wi_sw_03": {
+    "recipe_name": "Goan Bebinca",
+    "image_url": "/images/recipes/cur_wi_sw_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Bebinca com gelado.jpg",
+    "license": "CC BY 2.0",
+    "author": "Warren Noronha",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bebinca_com_gelado.jpg",
+    "size_bytes": 97700
+  },
+  "cur_wi_bv_01": {
+    "recipe_name": "Solkadhi",
+    "image_url": "/images/recipes/cur_wi_bv_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Solkadhi.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Kashmira3091",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Solkadhi.jpg",
+    "size_bytes": 68044
+  },
+  "cur_wi_bv_02": {
+    "recipe_name": "Piyush",
+    "image_url": "/images/recipes/cur_wi_bv_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Fatfreelassi.jpg",
+    "license": "CC BY 2.0",
+    "author": "Swami Stream",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Fatfreelassi.jpg",
+    "size_bytes": 34460
+  },
+  "cur_wi_bv_03": {
+    "recipe_name": "Kokum Sharbat",
+    "image_url": "/images/recipes/cur_wi_bv_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Garcinia indica red and yellow kokum drinks prepared from syrups.jpg",
+    "license": "CC BY 1.0",
+    "author": "Subray Hegde",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Garcinia_indica_red_and_yellow_kokum_drinks_prepared_from_syrups.jpg",
+    "size_bytes": 58398
+  },
+  "cur_wi_pk_01": {
+    "recipe_name": "Chunda Sweet Mango Pickle",
+    "image_url": "/images/recipes/cur_wi_pk_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Mango Murabba Homemade.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Muddu 2",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Mango_Murabba_Homemade.jpg",
+    "size_bytes": 132606
+  },
+  "cur_wi_pk_03": {
+    "recipe_name": "Ker Sangri Achar",
+    "image_url": "/images/recipes/cur_wi_pk_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Ker Sangri.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "AKSHRAJJODHA",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ker_Sangri.jpg",
+    "size_bytes": 180060
+  },
+  "cur_wi_ch_01": {
+    "recipe_name": "Dry Garlic Peanut Chutney",
+    "image_url": "/images/recipes/cur_wi_ch_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Plain Dosa with Peanut Chutney.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Rakesh Origanti",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Plain_Dosa_with_Peanut_Chutney.jpg",
+    "size_bytes": 171618
+  },
+  "cur_wi_ch_03": {
+    "recipe_name": "Kachri Chutney",
+    "image_url": "/images/recipes/cur_wi_ch_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:The delicious Rajasthani food.png",
+    "license": "CC BY-SA 4.0",
+    "author": "Master Sahil Gaikwad",
+    "source_page": "https://commons.wikimedia.org/wiki/File:The_delicious_Rajasthani_food.png",
+    "size_bytes": 75450
+  },
+  "cur_wi_fs_01": {
+    "recipe_name": "Puran Poli",
+    "image_url": "/images/recipes/cur_wi_fs_01.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Bobbattu (Puran Poli) in making in Kadapa, Andhra Pradesh.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "PJeganathan",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Bobbattu_(Puran_Poli)_in_making_in_Kadapa,_Andhra_Pradesh.jpg",
+    "size_bytes": 192818
+  },
+  "cur_wi_fs_02": {
+    "recipe_name": "Ukadiche Modak",
+    "image_url": "/images/recipes/cur_wi_fs_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Ukadiche Modak (Rice).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "imutkarshpatil",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ukadiche_Modak_(Rice).jpg",
+    "size_bytes": 112492
+  },
+  "cur_wi_fs_03": {
+    "recipe_name": "Churma Ladoo",
+    "image_url": "/images/recipes/cur_wi_fs_03.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Rajasthani Dal Bati Churma - Gurugram - Haryana - 03.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Plantoholic",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Rajasthani_Dal_Bati_Churma_-_Gurugram_-_Haryana_-_03.jpg",
+    "size_bytes": 173730
+  },
+  "cur_wi_pk_02": {
+    "recipe_name": "Gor Keri",
+    "image_url": "/images/recipes/cur_wi_pk_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Sweet and spicy mango pickle.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Billjones94",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Sweet_and_spicy_mango_pickle.jpg",
+    "size_bytes": 122464
+  },
+  "cur_wi_ch_02": {
+    "recipe_name": "Thecha",
+    "image_url": "/images/recipes/cur_wi_ch_02.webp",
+    "image_source": "wikimedia_commons",
+    "commons_title": "File:Vada Pav with Fresh green coriander and mint Chutney and Garlic chutney.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Rainmaker87",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Vada_Pav_with_Fresh_green_coriander_and_mint_Chutney_and_Garlic_chutney.jpg",
+    "size_bytes": 171564
+  }
+}
