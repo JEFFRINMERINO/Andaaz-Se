@@ -38,7 +38,10 @@ def create_audio_job(
         "status": "transcribed" if mock_transcript else "uploaded",
         "transcript": mock_transcript,
         "is_mock": is_mock,
-        "s3_key": s3_key
+        "s3_key": s3_key,
+        "transcription_job_name": None,
+        "transcript_s3_key": None,
+        "failure_reason": None
     }
 
     with _lock:
@@ -82,7 +85,10 @@ VALID_AUDIO_STATUSES = {
 def update_audio_job_status(
     job_id: str,
     status: str,
-    transcript: str | None = None
+    transcript: str | None = None,
+    transcription_job_name: str | None = None,
+    transcript_s3_key: str | None = None,
+    failure_reason: str | None = None
 ):
     if status not in VALID_AUDIO_STATUSES:
         raise ValueError(f"Invalid audio status: {status}")
@@ -101,6 +107,15 @@ def update_audio_job_status(
 
         if transcript is not None:
             job["transcript"] = transcript
+
+        if transcription_job_name is not None:
+            job["transcription_job_name"] = transcription_job_name
+
+        if transcript_s3_key is not None:
+            job["transcript_s3_key"] = transcript_s3_key
+
+        if failure_reason is not None:
+            job["failure_reason"] = failure_reason
 
         jobs[job_id] = job
 
