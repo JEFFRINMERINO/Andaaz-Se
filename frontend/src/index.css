@@ -1,30 +1,69 @@
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/fraunces/standard.css';
+@import '@fontsource-variable/fraunces/standard-italic.css';
 
 :root {
-  font-family: 'DM Sans', sans-serif;
-  color: #38291f;
-  background: #faf7f0;
+  font: 16px/1.5 'DM Sans Variable', sans-serif;
+  --serif: 'Fraunces Variable', Georgia, serif;
+  --paper: #fcfaf5;
+  --ink: #2e231c;
+  --muted: #73685f;
+  --accent: #ad3b1d;
+  --line: #e5ded3;
+  color: var(--ink);
+  background: var(--paper);
   font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
-
-* {
-  box-sizing: border-box;
+* { box-sizing: border-box }
+body,h1,h2,h3,p { margin: 0 }
+h1,h2,h3,.recipe strong,.brand {
+  font: 500 2.1rem/1.14 var(--serif);
+  letter-spacing: -.046em;
+  text-wrap: balance;
 }
-
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
+h1 { font-size: clamp(2.25rem,4vw,3.75rem) }
+h3 { font-size: 1.45rem }
+a { color: inherit; text-decoration: none }
+button,input,textarea,select { font: inherit; color: inherit }
 button {
-  font: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: background .2s, color .2s, transform .2s;
 }
-
-a {
-  color: inherit;
-  text-decoration: none;
+button:disabled { cursor: wait; opacity: .6 }
+button:active:not(:disabled) { transform: scale(.98) }
+button svg,a svg,.meta svg { width: 19px; height: 19px; stroke-width: 1.85; flex-shrink: 0 }
+:focus-visible { outline: 3px solid #d6833b; outline-offset: 4px }
+.primary,.secondary,.ghost {
+  font-size: .98rem;
+  font-weight: 650;
+  padding: 0 23px;
+  border-radius: 50px;
+  min-height: 50px;
+}
+.primary { background: var(--accent); color: white }
+.primary:hover { background: #8d2c15 }
+.secondary { border: 1px solid #bdb2a6 }
+.secondary:hover,.circle:hover { background: #efe5d8 }
+.circle { width: 40px; height: 40px; border-radius: 100%; display: grid; place-items: center }
+.actions { display: flex; flex-wrap: wrap; gap: 14px }
+.text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  font-size: .94rem;
+  color: var(--accent);
+}
+.text:hover { text-decoration: underline; text-underline-offset: 4px }
+[role=alert] { color: #9c2710; background: #fff0e5; padding: 12px; border-radius: 10px }
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { transition: none !important }
 }

@@ -1,16 +1,40 @@
-# React + Vite
+# Andaaz Se frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React and Vite client for recording, reviewing and organising family recipes.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node 24 and npm. From the frontend folder run
 
-## React Compiler
+```sh
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Use localhost or HTTPS for microphone access. Keep the same URL and port to access saved recordings. Configure production hosting to serve index.html for /library and /favourites.
 
-## Expanding the ESLint configuration
+## Data and integration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+By default the app works without a backend. IndexedDB holds the recipe, recording and optional photo. Local storage holds preferences and favourites. Clearing browser data removes local entries. Use the profile menu to hide the four illustrative recipes. The recording flow does not synthesize transcript text or guess quantities.
+
+To enable the optional service, set `VITE_API_URL=http://localhost:8000` in frontend/.env and restart Vite. Use an API origin without /api, with CORS configured to allow the frontend origin. Do not put secrets in client configuration.
+
+The adapter follows origin/feature/backend. It loads GET /api/recipes and only sends audio after selecting **Send audio for transcription**. It posts file and language_code to /api/audio/upload, polls /api/audio/{job_id}, then posts the transcript to /api/recipes/generate. Review the result before using POST /api/recipes. Photos and cook names stay local. The development backend uses mock jobs and may require a separate status update. Check actual language support with the speech provider before a live demo.
+
+## Checks
+
+```sh
+npm run lint
+node --test src/recipes.test.js
+npm run build
+```
+
+## Photography
+
+Locally bundled WebP versions of [Pexels](https://www.pexels.com/license/) photos, cropped responsively in CSS.
+
+- [Family meal](https://www.pexels.com/photo/person-holding-stainless-steel-bowl-with-brown-beans-9345658/)
+- [Chicken curry](https://www.pexels.com/photo/stainless-steel-bowl-with-chicken-dish-9609844/)
+- [Dosa](https://www.pexels.com/photo/close-up-of-food-12392915/)
+- [Biryani](https://www.pexels.com/photo/a-flatlay-of-a-rice-meal-in-a-stainless-steel-bowl-9609869/)
+- [Gulab jamun](https://www.pexels.com/photo/close-up-photo-of-gulab-jamun-11887844/)
