@@ -54,3 +54,68 @@ def upload_audio_to_s3(
         raise RuntimeError(
             f"Failed to upload audio to S3: {error}"
         ) from error
+
+
+def generate_audio_presigned_url(
+    s3_key: str,
+    expires_in: int = 3600,
+) -> str:
+    """Generate a short-lived presigned GET URL for private S3 audio playback."""
+    if not s3_key:
+        raise ValueError("S3 key is required.")
+    try:
+        return _s3_client.generate_presigned_url(
+            "get_object",
+            Params={"Bucket": S3_BUCKET_NAME, "Key": s3_key},
+            ExpiresIn=expires_in,
+        )
+    except (ClientError, BotoCoreError) as error:
+        raise RuntimeError(
+            f"Failed to generate audio playback URL: {error}"
+        ) from error
+
+
+def upload_recipe_image_to_s3(
+    file_content: bytes,
+    filename: str,
+    image_id: str,
+    content_type: str = "image/webp",
+) -> str:
+    """Upload compressed recipe image bytes to the private S3 bucket."""
+    if not file_content:
+        raise ValueError("Image content cannot be empty.")
+
+    extension = Path(filename).suffix.lower() or ".webp"
+    object_key = f"recipe-images/{image_id}/{uuid4().hex}{extension}"
+
+    try:
+        _s3_client.put_object(
+            Bucket=S3_BUCKET_NAME,
+            Key=object_key,
+            Body=file_content,
+            ContentType=content_type,
+        )
+        return object_key
+    except (ClientError, BotoCoreError) as error:
+        raise RuntimeError(
+            f"Failed to upload recipe image to S3: {error}"
+        ) from error
+
+
+def generate_image_presigned_url(
+    s3_key: str,
+    expires_in: int = 3600,
+) -> str:
+    """Generate a short-lived presigned GET URL for private S3 recipe images."""
+    if not s3_key:
+        raise ValueError("S3 key is required.")
+    try:
+        return _s3_client.generate_presigned_url(
+            "get_object",
+            Params={"Bucket": S3_BUCKET_NAME, "Key": s3_key},
+            ExpiresIn=expires_in,
+        )
+    except (ClientError, BotoCoreError) as error:
+        raise RuntimeError(
+            f"Failed to generate image URL: {error}"
+        ) from error

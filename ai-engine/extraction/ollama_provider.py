@@ -5,6 +5,7 @@ import unicodedata
 import urllib.request
 import urllib.error
 
+from extraction.evidence_validator import quantity_evidence
 from multilingual.quantity_dictionary import (
     is_approximate_quantity,
     get_measurement_unit,
@@ -56,16 +57,21 @@ class OllamaProvider:
             ],
 
             "ta-IN": [
-                r"(?:கழுவ|அலச|தோல் நீக்க|நறுக்க|வெட்ட|"
-                r"அரைக்க|கலக்க|சேர்க்க|போட|காய்ச்ச|"
-                r"கொதிக்க|வறுக்க|வதக்க|வேகவைக்க|"
-                r"பிசைய|கிளற|ஊற்ற|பரிமாற)"
+                r"(?:கழுவ|கழுவி|அலச|அலசி|தோல்\s*நீக்க|நறுக்க|நறுக்கி|"
+                r"வெட்ட|வெட்டி|அரைக்க|அரைத்து|கலக்க|கலந்து|"
+                r"சேர்க்க|சேர்த்து|போட|போட்டு|காய்ச்ச|காய்ச்சி|"
+                r"கொதிக்க|வறுக்க|வறுத்து|வதக்க|வதக்கி|"
+                r"வேக\s*வை|வேகவை|பிசைய|பிசைந்து|கிளற|கிளறி|"
+                r"ஊற்ற|ஊற்றி|பரிமாற|கரைக்க|கரைத்து|"
+                r"தாளிக்க|தாளித்து|தூவ|தூவி|இறக்க|இறக்கி|"
+                r"மசிக்க|மசித்து)"
             ],
 
             "hi-IN": [
                 r"(?:धो|छील|काट|काटकर|पीस|मिल|मिला|"
-                r"डाल|गरम|उबाल|तल|भून|पक|चल|छान|"
-                r"फेंट|गूंथ|परोस)"
+                r"डाल|गरम\s+कर|गर्म\s+कर|उबाल|तल|भून|पक|"
+                r"चला|छान|फेंट|गूंथ|परोस|मसल|मैश|"
+                r"भर|बेल|सेंक|सेक|बनाकर|लगाकर|रख|ढक|निकाल)"
             ],
         }
 
@@ -116,7 +122,29 @@ class OllamaProvider:
                 normalized_instruction
             )
 
-            # Reject sentences not copied from the transcript.
+            if original_sentence is None:
+                # Match near-verbatim LLM step back to its exact source sentence.
+                step_tokens = set(normalized_instruction.split())
+                if step_tokens:
+                    best_score = 0.0
+                    best_sentence = None
+                    for sentence in source_sentences:
+                        norm_source = self._normalize_text(sentence)
+                        if norm_source in used_sentences:
+                            continue
+                        source_tokens = set(norm_source.split())
+                        if not source_tokens:
+                            continue
+                        overlap = len(step_tokens & source_tokens) / max(
+                            len(step_tokens), len(source_tokens)
+                        )
+                        if overlap > best_score:
+                            best_score = overlap
+                            best_sentence = sentence
+                    if best_score >= 0.70 and best_sentence is not None:
+                        original_sentence = best_sentence
+
+            # Reject sentences not grounded in the transcript.
             if original_sentence is None:
                 continue
 
@@ -141,6 +169,29 @@ class OllamaProvider:
                 "step_number": len(verified_steps) + 1,
                 "instruction": original_sentence
             })
+
+        # Ensure missed action sentences in multilingual transcripts are not dropped
+        # when Qwen omits or paraphrases valid steps, preserving transcript order.
+        action_sentences = [
+            sentence
+            for sentence in source_sentences
+            if self._contains_cooking_action(sentence, language_code)
+        ]
+
+        if action_sentences and len(verified_steps) < len(action_sentences):
+            ordered_steps = []
+            seen_ordered = set()
+            for sentence in source_sentences:
+                norm_sentence = self._normalize_text(sentence)
+                if norm_sentence in seen_ordered:
+                    continue
+                if norm_sentence in used_sentences or sentence in action_sentences:
+                    seen_ordered.add(norm_sentence)
+                    ordered_steps.append({
+                        "step_number": len(ordered_steps) + 1,
+                        "instruction": sentence
+                    })
+            return ordered_steps
 
         return verified_steps
 
@@ -206,6 +257,66 @@ class OllamaProvider:
         return quantity, unit
 
     @staticmethod
+    def _clean_quantity_and_unit(
+        quantity: str | None,
+        unit: str | None,
+    ) -> tuple[str | None, str | None]:
+        """Remove preparation adjectives, vessel phrases, and clause leaks."""
+        prep_only_terms = {
+            "இடிச்ச", "நறுக்கிய", "வேக வைத்த", "கரைத்த", "வறுத்த",
+            "बारीक", "कटा हुआ", "कटी हुई", "कटे हुए", "उबले हुए",
+            "crushed", "chopped", "finely", "boiled", "minced", "grated",
+        }
+        vessel_prefixes = [
+            r"^ஒரு\s+பாத்திரத்தில்\s*",
+            r"^ஒரு\s+கடாயில்\s*",
+            r"^இன்னொரு\s+கடாயில்\s*",
+            r"^பாத்திரத்தில்\s*",
+            r"^கடாயில்\s*",
+            r"^एक\s+कड़ाही\s+में\s*",
+            r"^कड़ाही\s+में\s*",
+            r"^एक\s+बर्तन\s+में\s*",
+            r"^कुकर\s+में\s*",
+            r"^in\s+a\s+(?:pan|pot|vessel|kadai|cooker)\s*",
+        ]
+        vessel_units = {
+            "பாத்திரத்தில்", "கடாயில்", "बर्तन", "कड़ाही", "कुकर",
+            "pan", "pot", "vessel", "cooker",
+        }
+
+        if unit:
+            if (
+                unit.casefold() in vessel_units
+                or len(unit.split()) > 3
+                or any(ch in unit for ch in (",", ";", "।", "॥"))
+            ):
+                unit = None
+
+        if quantity:
+            for pattern in vessel_prefixes:
+                quantity = re.sub(pattern, "", quantity, flags=re.IGNORECASE).strip()
+
+            if (
+                not quantity
+                or quantity.casefold() in prep_only_terms
+                or len(quantity.split()) > 4
+                or any(ch in quantity for ch in (",", ";", "।", "॥"))
+            ):
+                quantity = None
+                unit = None
+
+        return quantity, unit
+
+    @staticmethod
+    def _is_non_ingredient_hallucination(name: str) -> bool:
+        non_ingredients = {
+            "தூவி", "வதக்கி", "சேர்த்து", "இறக்க", "இறக்கவும்",
+            "தாளித்து", "சுவையான சாம்பார்", "சுவையான தக்காளி ரசம்",
+            "परोसें", "भूनें", "मिलाएं", "पकाएं", "तैयार है",
+        }
+        return name.casefold() in {item.casefold() for item in non_ingredients}
+
+    @staticmethod
     def _normalize_recipe_name(
         recipe_name: str,
         transcript: str,
@@ -214,11 +325,6 @@ class OllamaProvider:
         """
         Correct a recipe name only when the transcript provides
         a clear introductory pattern.
-
-        Hindi example:
-            दाल बनाने के लिए एक कप अरहर दाल लें।
-        Recipe name:
-            दाल
         """
 
         if not isinstance(recipe_name, str) or not recipe_name.strip():
@@ -234,9 +340,32 @@ class OllamaProvider:
 
             if match:
                 transcript_recipe_name = match.group(1).strip()
-
                 if transcript_recipe_name:
                     return transcript_recipe_name
+
+            intro_match = re.match(
+                r"^\s*आज\s+हम(?:\s+घर\s+पर(?:\s+आसान\s+तरीके\s+से)?)?\s+(.+?)\s+बनाएंगे",
+                transcript
+            )
+            if intro_match:
+                candidate = intro_match.group(1).strip()
+                if candidate:
+                    return candidate
+
+        elif language_code == "ta-IN":
+            intro_match = re.match(
+                r"^\s*(?:இன்னைக்கு\s+நம்ம(?:\s+வீட்டில்)?(?:\s+சுலபமாக)?\s+)?(.+?)\s+செய்ய(?:லாம்)?(?=\s|[.!?।]|$)",
+                transcript
+            )
+            if intro_match:
+                candidate = intro_match.group(1).strip()
+                if candidate:
+                    return candidate
+
+            if recipe_name.endswith(" செய்ய"):
+                cleaned = recipe_name[:-len(" செய்ய")].strip()
+                if cleaned:
+                    return cleaned
 
         return recipe_name
 
@@ -305,12 +434,35 @@ class OllamaProvider:
             if unit is not None:
                 unit = " ".join(unit.split()) or None
 
+            # Clean vessel phrases, prep adjectives, and leaked clauses.
+            quantity, unit = self._clean_quantity_and_unit(quantity, unit)
+
             # Recover a missing unit from the quantity itself.
             quantity, unit = self._separate_quantity_and_unit(
                 quantity,
                 unit,
                 language_code
             )
+
+            if transcript is not None:
+                if self._is_non_ingredient_hallucination(name):
+                    continue
+                if quantity is not None or unit is not None:
+                    norm_transcript = self._normalize_text(transcript)
+                    if unit is not None and self._normalize_text(unit) not in norm_transcript:
+                        unit = None
+                    if quantity is not None:
+                        q_ev = quantity_evidence(
+                            quantity=quantity,
+                            unit=unit,
+                            transcript=transcript,
+                            ingredient_name=name,
+                            language_code=language_code,
+                        )
+                        if q_ev.get("status") == "unsupported":
+                            quantity = None
+                            unit = None
+                            approximate = False
 
             # Determine approximate quantities.
             dictionary_approximate = (

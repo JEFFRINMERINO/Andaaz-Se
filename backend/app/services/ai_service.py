@@ -16,9 +16,16 @@ if not AI_ENGINE_DIR.exists():
 if str(AI_ENGINE_DIR) not in sys.path:
     sys.path.insert(0, str(AI_ENGINE_DIR))
 
-from extraction.recipe_generator import generate_recipe
+from extraction.recipe_generator import (
+    generate_recipe,
+    generate_recipe_with_validation,
+)
+from extraction.evidence_validator import validate_recipe_evidence
+from extraction.step_evidence_validator import validate_step_evidence
 from extraction.ollama_provider import OllamaProvider
 from extraction.llm_provider import MockLLMProvider
+from multilingual.language_handler import is_language_supported
+from multilingual.translator import translate_recipe
 
 
 def get_recipe_provider():
@@ -61,4 +68,63 @@ def generate_recipe_from_transcript(
         recipe_name=recipe_name,
         audio_reference=audio_reference,
         provider=provider
+    )
+
+
+def generate_recipe_with_evidence(
+    transcript: str,
+    language_code: str,
+    recipe_name: str = "Unknown Recipe",
+    audio_reference: str | None = None,
+) -> dict:
+    provider = get_recipe_provider()
+
+    return generate_recipe_with_validation(
+        transcript=transcript,
+        language_code=language_code,
+        recipe_name=recipe_name,
+        audio_reference=audio_reference,
+        provider=provider,
+    )
+
+
+def validate_recipe_against_transcript(
+    ingredients: list[dict],
+    steps: list[dict],
+    transcript: str,
+    language_code: str,
+) -> dict:
+    if not is_language_supported(language_code):
+        raise ValueError(f"Unsupported language code: {language_code}")
+
+    if not isinstance(transcript, str) or not transcript.strip():
+        raise ValueError("Original transcript cannot be empty.")
+
+    evidence_validation = validate_recipe_evidence(
+        ingredients=ingredients,
+        transcript=transcript,
+        language_code=language_code,
+    )
+    step_validation = validate_step_evidence(
+        steps=steps,
+        transcript=transcript,
+        language_code=language_code,
+    )
+
+    return {
+        "evidence_validation": evidence_validation,
+        "step_validation": step_validation,
+    }
+
+
+def translate_recipe_content(
+    recipe_data: dict,
+    target_language: str = "en-IN",
+) -> dict:
+    provider = get_recipe_provider()
+
+    return translate_recipe(
+        recipe=recipe_data,
+        target_language=target_language,
+        provider=provider,
     )

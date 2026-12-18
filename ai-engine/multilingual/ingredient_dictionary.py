@@ -14,12 +14,12 @@ INGREDIENTS = {
     },
     "tomato": {
         "en-IN": ["tomato", "tomatoes"],
-        "ta-IN": ["தக்காளி"],
+        "ta-IN": ["தக்காளி", "தக்காளியை"],
         "hi-IN": ["टमाटर"],
     },
     "onion": {
         "en-IN": ["onion", "onions"],
-        "ta-IN": ["வெங்காயம்"],
+        "ta-IN": ["வெங்காயம்", "வெங்காயத்தை"],
         "hi-IN": ["प्याज"],
     },
     "potato": {
@@ -38,14 +38,19 @@ INGREDIENTS = {
         "hi-IN": ["हल्दी", "हल्दी पाउडर"],
     },
     "chilli": {
-        "en-IN": ["chilli", "chili", "chilli powder"],
+        "en-IN": ["chilli", "chili", "chilli powder", "red chilli powder"],
         "ta-IN": ["மிளகாய்", "மிளகாய் தூள்"],
-        "hi-IN": ["मिर्च", "मिर्च पाउडर"],
+        "hi-IN": ["मिर्च", "मिर्च पाउडर", "लाल मिर्च पाउडर"],
     },
     "oil": {
         "en-IN": ["oil"],
         "ta-IN": ["எண்ணெய்"],
         "hi-IN": ["तेल"],
+    },
+    "ghee": {
+        "en-IN": ["ghee"],
+        "ta-IN": ["நெய்"],
+        "hi-IN": ["घी"],
     },
     "garlic": {
         "en-IN": ["garlic"],
@@ -70,7 +75,12 @@ INGREDIENTS = {
     "coriander": {
         "en-IN": ["coriander", "coriander leaves"],
         "ta-IN": ["கொத்தமல்லி", "கொத்தமல்லி இலை"],
-        "hi-IN": ["धनिया"],
+        "hi-IN": ["धनिया", "हरा धनिया", "धनिया पत्ती"],
+    },
+    "coriander_powder": {
+        "en-IN": ["coriander powder"],
+        "ta-IN": ["மல்லி தூள்", "கொத்தமல்லி தூள்"],
+        "hi-IN": ["धनिया पाउडर"],
     },
     "carrot": {
         "en-IN": ["carrot", "carrots"],
@@ -84,13 +94,48 @@ INGREDIENTS = {
     },
     "water": {
         "en-IN": ["water"],
-        "ta-IN": ["தண்ணீர்", "நீர்"],
+        "ta-IN": ["தண்ணீர்", "தண்ணீரில்", "நீர்"],
         "hi-IN": ["पानी", "जल"],
     },
     "toor_dal": {
         "en-IN": ["toor dal", "arhar dal"],
-        "ta-IN": ["துவரம் பருப்பு"],
-        "hi-IN": ["अरहर दाल", "तूर दाल"],
+        "ta-IN": ["துவரம் பருப்பு", "துவரம் பருப்பை"],
+        "hi-IN": ["अरहर दाल", "अरहर की दाल", "तूर दाल"],
+    },
+    "tamarind": {
+        "en-IN": ["tamarind", "tamarind water"],
+        "ta-IN": ["புளி", "புளியை", "புளித்தண்ணீர்"],
+        "hi-IN": ["इमली"],
+    },
+    "black_pepper": {
+        "en-IN": ["black pepper", "pepper"],
+        "ta-IN": ["மிளகு"],
+        "hi-IN": ["काली मिर्च"],
+    },
+    "curry_leaves": {
+        "en-IN": ["curry leaves"],
+        "ta-IN": ["கறிவேப்பிலை"],
+        "hi-IN": ["करी पत्ता", "कड़ी पत्ता"],
+    },
+    "fenugreek": {
+        "en-IN": ["fenugreek", "fenugreek seeds"],
+        "ta-IN": ["வெந்தயம்"],
+        "hi-IN": ["मेथी"],
+    },
+    "drumstick": {
+        "en-IN": ["drumstick"],
+        "ta-IN": ["முருங்கைக்காய்"],
+        "hi-IN": ["सहजन"],
+    },
+    "sambar_powder": {
+        "en-IN": ["sambar powder"],
+        "ta-IN": ["சாம்பார் தூள்"],
+        "hi-IN": ["सांभर मसाला"],
+    },
+    "wheat_flour": {
+        "en-IN": ["wheat flour"],
+        "ta-IN": ["கோதுமை மாவு"],
+        "hi-IN": ["गेहूं का आटा", "गेहूं के आटे"],
     },
 }
 

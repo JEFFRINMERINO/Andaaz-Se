@@ -83,7 +83,18 @@ def _get_local_context(
         flags=re.IGNORECASE,
     )
 
-    return segments[-1].strip()
+    context = segments[-1].strip()
+    vessel_phrases = [
+        r"(?<!\w)ஒரு\s+பாத்திரத்தில்(?!\w)",
+        r"(?<!\w)ஒரு\s+கடாயில்(?!\w)",
+        r"(?<!\w)இன்னொரு\s+கடாயில்(?!\w)",
+        r"(?<!\w)एक\s+कड़ाही\s+में(?!\w)",
+        r"(?<!\w)एक\s+बर्तन\s+में(?!\w)",
+    ]
+    for vp in vessel_phrases:
+        context = re.sub(vp, "", context, flags=re.IGNORECASE).strip()
+
+    return context
 
 
 def _find_approximate_quantity(
@@ -233,8 +244,15 @@ def _group_transcript_items(items: list) -> list:
         existing_items = grouped[canonical_name]
 
         if quantity is not None:
-            # A new quantity represents a separately specified use.
-            existing_items.append(item.copy())
+            # Replace an earlier unquantified mention if none were quantified yet.
+            if (
+                len(existing_items) == 1
+                and existing_items[0]["quantity"] is None
+            ):
+                existing_items[0] = item.copy()
+            else:
+                # A new quantity represents a separately specified use.
+                existing_items.append(item.copy())
 
         elif not any(
             existing["quantity"] is not None

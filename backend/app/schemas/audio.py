@@ -14,3 +14,10 @@ class AudioStatusUpdateRequest(BaseModel):
     ]
 
     transcript: Optional[str] = None
+
+
+class DemoTranscriptRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    transcript: str
+    source: Literal["demo_sample", "manual_entry"] = "demo_sample"

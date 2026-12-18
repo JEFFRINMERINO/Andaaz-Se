@@ -223,6 +223,23 @@ __marimo__/
 .streamlit/secrets.toml
 # Andaaz Se - local backend runtime data
 backend/data/*.json
+backend/data/audio_files/
+backend/data/recipe_images/
+
+# Node dependencies & frontend builds
+node_modules/
+frontend/dist/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment files
+.env
+.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
 
 # Temporary audio files used for local testing
 backend/test_audio.wav
