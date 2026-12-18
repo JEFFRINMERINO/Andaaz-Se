@@ -22,11 +22,14 @@ def _ensure_storage():
 def create_audio_job(
     filename: str,
     language_code: str,
-    mock_transcript: str | None = None
+    mock_transcript: str | None = None,
+    s3_key: str | None = None,
+    is_mock: bool = True,
+    job_id: str | None = None
 ):
     _ensure_storage()
 
-    job_id = f"job_{uuid4().hex[:8]}"
+    job_id = job_id or f"job_{uuid4().hex[:8]}"
 
     job = {
         "job_id": job_id,
@@ -34,7 +37,8 @@ def create_audio_job(
         "language_code": language_code,
         "status": "transcribed" if mock_transcript else "uploaded",
         "transcript": mock_transcript,
-        "is_mock": True
+        "is_mock": is_mock,
+        "s3_key": s3_key
     }
 
     with _lock:
@@ -65,6 +69,7 @@ def get_all_audio_jobs():
         jobs = json.loads(DATA_FILE.read_text(encoding="utf-8"))
 
     return list(jobs.values())
+
 
 VALID_AUDIO_STATUSES = {
     "uploaded",
