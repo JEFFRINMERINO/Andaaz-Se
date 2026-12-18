@@ -1,0 +1,8 @@
+# Andaaz Se — Known Limitations
+
+1. **Amazon Transcribe Account Subscription**: Live calls to `StartTranscriptionJob` return `SubscriptionRequiredException` on the configured AWS account (`andaazse-dev`). Audio files upload cleanly to private S3 (`andaazse-audio-063298174660`) and store locally for playback, while transcript entry uses the clearly labeled Demonstration Fallback.
+2. **DynamoDB Users / Favorites Persistence**: Recipe storage is wired and live-verified against AWS DynamoDB table `andaazse-recipes` (`ap-south-1`, `PAY_PER_REQUEST`, `108` curated recipes seeded), while `users.json`, `favorites.json`, and `audio_jobs.json` remain file-based until dedicated tables (from [cloudformation-template.yaml](file:///D:/AI_PROJECTS/Andaaz-Se/infra/cloudformation-template.yaml)) are approved and deployed.
+3. **Cloud Qwen Inference Endpoint**: Local Ollama (`qwen2.5:3b` at `http://localhost:11434`) powers extraction and translation locally. Cloud deployment requires hosting `OLLAMA_BASE_URL` on a GPU-capable compute service before App Runner/ECS backend deployment.
+4. **Supported Extraction Languages**: Recipe extraction and validation actively support `en-IN` (English), `ta-IN` (Tamil), and `hi-IN` (Hindi). Additional scripts (`bn-IN`, `ml-IN`, `te-IN`) require expanding dictionaries and validation rules before enabling.
+5. **Browser Speech APIs**: Read Aloud (`window.speechSynthesis`) and optional voice commands (`SpeechRecognition`) depend on browser support and installed OS Tamil/Hindi TTS voices.
+6. **Local Vite Port `5173` Occupation**: An unrelated external process occupies `[::1]:5173` on the development machine, so the redesigned Andaaz Se frontend runs on `http://localhost:4173/`.
