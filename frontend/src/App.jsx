@@ -31,6 +31,7 @@ import {
 
 import { fetchHealth } from "./api/client";
 import LanguageOnboardingModal from "./components/LanguageOnboardingModal";
+import PwaInstallModal from "./components/PwaInstallModal";
 import { RECIPE_CONTENT_LANGUAGES } from "./constants/languages";
 import { PreferencesProvider } from "./context/PreferencesContext";
 import { usePreferences } from "./context/usePreferences";
@@ -97,6 +98,7 @@ function AppShell() {
     onboardingModalOpen,
     setOnboardingModalOpen,
     canInstallApp,
+    isAppInstalled,
     triggerPwaInstall,
     fontSize,
     setFontSize,
@@ -195,6 +197,7 @@ function AppShell() {
         isOpen={onboardingModalOpen}
         onClose={() => setOnboardingModalOpen(false)}
       />
+      <PwaInstallModal />
 
       <header className="site-header">
         <div className="site-header-inner">
@@ -261,6 +264,28 @@ function AppShell() {
             >
               <Search size={19} />
             </button>
+
+            {!isAppInstalled ? (
+              <button
+                type="button"
+                className="header-install-btn"
+                onClick={triggerPwaInstall}
+                aria-label="Install Andaaz Se"
+                title={
+                  canInstallApp
+                    ? "Install Andaaz Se app"
+                    : "How to install Andaaz Se in your browser"
+                }
+              >
+                <Download size={15} />
+                <span className="header-install-text">Install Andaaz Se</span>
+              </button>
+            ) : (
+              <span className="header-installed-pill" title="Andaaz Se is installed as an app">
+                <Sparkles size={13} />
+                <span className="header-install-text">Installed</span>
+              </span>
+            )}
 
             <button
               type="button"
@@ -426,18 +451,26 @@ function AppShell() {
                       </div>
                     </div>
 
-                    {canInstallApp && (
+                    {!isAppInstalled ? (
                       <button
                         type="button"
                         className="secondary-btn btn-sm"
                         style={{ justifyContent: "center" }}
                         onClick={() => {
-                          triggerPwaInstall();
                           closeAllMenus();
+                          triggerPwaInstall();
                         }}
                       >
-                        <Download size={14} /> Install Andaaz Se App
+                        <Download size={14} />{" "}
+                        {canInstallApp ? "Install Andaaz Se" : "Install Andaaz Se (How-To)"}
                       </button>
+                    ) : (
+                      <div
+                        className="badge badge-verified"
+                        style={{ justifyContent: "center", width: "100%", padding: "6px 10px" }}
+                      >
+                        Andaaz Se Installed
+                      </div>
                     )}
 
                     <div className="profile-status-row">
@@ -589,6 +622,18 @@ function AppShell() {
           >
             <Languages size={17} /> Language Setup
           </button>
+          {!isAppInstalled && (
+            <button
+              type="button"
+              className="mobile-drawer-action-btn"
+              onClick={() => {
+                closeAllMenus();
+                triggerPwaInstall();
+              }}
+            >
+              <Download size={17} /> Install Andaaz Se
+            </button>
+          )}
         </nav>
       </aside>
 

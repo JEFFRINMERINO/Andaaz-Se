@@ -1,4 +1,4 @@
-const CACHE_NAME = "andaaz-se-v1";
+const CACHE_NAME = "andaaz-se-v2";
 const STATIC_SHELL = [
   "/",
   "/manifest.webmanifest",

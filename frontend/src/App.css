@@ -2217,12 +2217,127 @@ button:disabled {
   display: none;
 }
 
+/* Header & Profile PWA Install UI */
+.header-install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid #b84a27;
+  background: linear-gradient(135deg, #c04d28 0%, #9b3a1c 100%);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(184, 74, 39, 0.22);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+  white-space: nowrap;
+}
+
+.header-install-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(184, 74, 39, 0.28);
+  filter: brightness(1.04);
+}
+
+.header-installed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #eaf5ec;
+  border: 1px solid #b8dfc0;
+  color: #1d6431;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pwa-install-card {
+  background: linear-gradient(135deg, #fffaf3 0%, #f9efe3 100%);
+  border: 1px solid #e4ccb5;
+}
+
+.pwa-install-card-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pwa-status-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.pwa-direct-box {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #f8f2e7;
+  border: 1px solid #e6dac8;
+}
+
+.pwa-browser-steps {
+  margin-top: 16px;
+}
+
+.pwa-step-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #eadfce;
+  margin-bottom: 10px;
+}
+
+.pwa-step-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  color: #362015;
+  margin-bottom: 8px;
+}
+
+.pwa-step-card ol {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #5b483a;
+}
+
+.pwa-step-card li + li {
+  margin-top: 4px;
+}
+
 @media (max-width: 767px) {
   .with-mobile-bottom-nav {
     padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
   }
 
+  .brand-wordmark {
+    white-space: nowrap;
+    font-size: 1.05rem;
+  }
+
+  .header-right-actions {
+    gap: 8px;
+  }
+
   .header-lang-chip {
+    display: none;
+  }
+
+  .header-install-btn {
+    padding: 6px 10px;
+  }
+
+  .header-install-text {
     display: none;
   }
 
@@ -2250,7 +2365,8 @@ button:disabled {
     gap: 3px;
     padding: 6px 2px;
     color: #7d6a5a;
-    font-size: 11px;
+    font-size: 10px;
+    letter-spacing: -0.01em;
     font-weight: 600;
     border-radius: 10px;
     text-decoration: none;
@@ -2284,7 +2400,10 @@ html.high-contrast .home-search-card,
 html.high-contrast .recipe-lang-bar,
 html.high-contrast .welcome-onboard-banner,
 html.high-contrast .mobile-bottom-nav,
-html.high-contrast .lang-choice-card {
+html.high-contrast .lang-choice-card,
+html.high-contrast .pwa-install-card,
+html.high-contrast .pwa-direct-box,
+html.high-contrast .pwa-step-card {
   background: #0f0d0b;
   color: #fff;
   border-color: #ffd166;
@@ -2294,7 +2413,9 @@ html.high-contrast .home-search-input,
 html.high-contrast .onboarding-head h2,
 html.high-contrast .onboarding-body h3,
 html.high-contrast .welcome-onboard-copy strong,
-html.high-contrast .lang-choice-card strong {
+html.high-contrast .lang-choice-card strong,
+html.high-contrast .pwa-step-title,
+html.high-contrast .pwa-step-card ol {
   color: #fff;
 }
 

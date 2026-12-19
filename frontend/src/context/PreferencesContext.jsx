@@ -65,7 +65,18 @@ export function PreferencesProvider({ children }) {
   const [authToken, setAuthToken] = useState(initial.authToken);
   const [user, setUser] = useState(initial.user);
   const [favorites, setFavorites] = useState([]);
-  const [installPromptEvent, setInstallPromptEvent] = useState(null);
+  const [installPromptEvent, setInstallPromptEvent] = useState(
+    () => window.__andaazDeferredInstallPrompt || null
+  );
+  const [isAppInstalled, setIsAppInstalled] = useState(() =>
+    Boolean(
+      window.__andaazAppInstalled ||
+        window.matchMedia?.("(display-mode: standalone)").matches ||
+        window.navigator?.standalone === true
+    )
+  );
+  const [installStatus, setInstallStatus] = useState("idle");
+  const [installGuideOpen, setInstallGuideOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -109,12 +120,52 @@ export function PreferencesProvider({ children }) {
   }, [fontSize, highContrast, uiLanguage]);
 
   useEffect(() => {
+    const syncFromWindow = () => {
+      setInstallPromptEvent(window.__andaazDeferredInstallPrompt || null);
+      if (
+        window.__andaazAppInstalled ||
+        window.matchMedia?.("(display-mode: standalone)").matches ||
+        window.navigator?.standalone === true
+      ) {
+        setIsAppInstalled(true);
+        setInstallStatus("installed");
+      }
+    };
+
     const onBeforeInstall = (e) => {
       e.preventDefault();
+      window.__andaazDeferredInstallPrompt = e;
       setInstallPromptEvent(e);
+      setIsAppInstalled(false);
     };
+
+    const onAppInstalled = () => {
+      window.__andaazDeferredInstallPrompt = null;
+      window.__andaazAppInstalled = true;
+      setInstallPromptEvent(null);
+      setIsAppInstalled(true);
+      setInstallStatus("installed");
+      setInstallGuideOpen(false);
+    };
+
+    const mediaQuery = window.matchMedia?.("(display-mode: standalone)");
+    const onDisplayModeChange = (e) => {
+      if (e.matches) {
+        onAppInstalled();
+      }
+    };
+
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
-    return () => window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+    window.addEventListener("appinstalled", onAppInstalled);
+    window.addEventListener("andaaz-install-state", syncFromWindow);
+    mediaQuery?.addEventListener?.("change", onDisplayModeChange);
+
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+      window.removeEventListener("appinstalled", onAppInstalled);
+      window.removeEventListener("andaaz-install-state", syncFromWindow);
+      mediaQuery?.removeEventListener?.("change", onDisplayModeChange);
+    };
   }, []);
 
   const refreshFavorites = useCallback(async () => {
@@ -179,14 +230,35 @@ export function PreferencesProvider({ children }) {
   };
 
   const triggerPwaInstall = async () => {
-    if (!installPromptEvent) return false;
-    installPromptEvent.prompt();
-    const choice = await installPromptEvent.userChoice;
-    if (choice?.outcome === "accepted") {
-      setInstallPromptEvent(null);
-      return true;
+    const promptEvent = installPromptEvent || window.__andaazDeferredInstallPrompt;
+    if (!promptEvent) {
+      if (!isAppInstalled) {
+        setInstallGuideOpen(true);
+      }
+      return false;
     }
-    return false;
+
+    setInstallStatus("prompting");
+    try {
+      await promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      window.__andaazDeferredInstallPrompt = null;
+      setInstallPromptEvent(null);
+
+      if (choice?.outcome === "accepted") {
+        window.__andaazAppInstalled = true;
+        setIsAppInstalled(true);
+        setInstallStatus("installed");
+        setInstallGuideOpen(false);
+        return true;
+      }
+      setInstallStatus("dismissed");
+      return false;
+    } catch {
+      setInstallStatus("idle");
+      setInstallGuideOpen(true);
+      return false;
+    }
   };
 
   const setAuthSession = ({ access_token, user: userObj }) => {
@@ -276,6 +348,10 @@ export function PreferencesProvider({ children }) {
         setOnboardingModalOpen,
         completeOnboarding,
         canInstallApp: Boolean(installPromptEvent),
+        isAppInstalled,
+        installStatus,
+        installGuideOpen,
+        setInstallGuideOpen,
         triggerPwaInstall,
         fontSize,
         setFontSize,

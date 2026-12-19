@@ -49,6 +49,9 @@ export default function AccountPage() {
     setRecipeLanguage,
     setOnboardingModalOpen,
     canInstallApp,
+    isAppInstalled,
+    installStatus,
+    setInstallGuideOpen,
     triggerPwaInstall,
     t,
   } = usePreferences();
@@ -270,10 +273,14 @@ export default function AccountPage() {
           >
             <Sparkles size={16} /> Language Setup
           </button>
-          {canInstallApp && (
-            <button type="button" className="secondary-btn" onClick={triggerPwaInstall}>
-              <Smartphone size={16} /> Install App
+          {!isAppInstalled ? (
+            <button type="button" className="primary-btn" onClick={triggerPwaInstall}>
+              <Smartphone size={16} /> Install Andaaz Se
             </button>
+          ) : (
+            <span className="badge badge-verified" style={{ alignSelf: "center", padding: "8px 12px" }}>
+              <CheckCircle2 size={15} /> Andaaz Se Installed
+            </span>
           )}
           <button type="button" className="secondary-btn" onClick={handleExportBackup}>
             <Download size={16} /> Export JSON Backup
@@ -298,6 +305,51 @@ export default function AccountPage() {
           <span>{notice}</span>
         </div>
       )}
+
+      <div className="card pwa-install-card" style={{ marginBottom: 20 }}>
+        <div className="pwa-install-card-inner">
+          <div>
+            <span className="eyebrow">
+              <Smartphone size={13} /> INSTALLABLE APP EXPERIENCE
+            </span>
+            <h2 className="card-title" style={{ marginTop: 4, marginBottom: 4 }}>
+              {isAppInstalled ? "Andaaz Se is Installed" : "Install Andaaz Se on Your Device"}
+            </h2>
+            <p className="card-subtitle" style={{ marginBottom: 0 }}>
+              {isAppInstalled
+                ? "Running as an installed Progressive Web App. Offline kitchen shell & cached dish photos are active."
+                : canInstallApp
+                  ? "Your browser supports one-click installation. Install Andaaz Se for an app icon and standalone kitchen window."
+                  : installStatus === "dismissed"
+                    ? "The browser install prompt was dismissed. You can install manually anytime from Microsoft Edge (Menu → Apps → Install this site as an app) or Chrome."
+                    : "If your browser does not display an automatic install bar (such as Microsoft Edge address bar icon or Menu → Apps → Install this site as an app), view step-by-step instructions."}
+            </p>
+          </div>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+            {isAppInstalled ? (
+              <span className="badge badge-verified">
+                <CheckCircle2 size={14} /> Installed
+              </span>
+            ) : canInstallApp ? (
+              <button
+                type="button"
+                className="primary-btn"
+                onClick={triggerPwaInstall}
+              >
+                <Download size={16} /> Install Andaaz Se
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => setInstallGuideOpen(true)}
+              >
+                <Smartphone size={16} /> How to Install in Browser
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
 
       {!user ? (
         <div className="two-col-grid">
