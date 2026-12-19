@@ -3,11 +3,13 @@
 Base URL (local): `http://127.0.0.1:8000`
 
 ## Health & Auth
-- `GET /api/health` — Backend, AI model, Ollama reachability, and storage backend status.
+- `GET /api/health` — Backend, AI model, Ollama reachability, supported extraction & translation languages, Google OAuth config status, and storage backend status.
 - `POST /api/auth/register` — Create contributor profile and return bearer token.
 - `POST /api/auth/login` — Authenticate contributor and return bearer token.
+- `GET /api/auth/google/config` — Return `{ configured, client_id }` indicating whether `GOOGLE_CLIENT_ID` is configured on the backend.
+- `POST /api/auth/google` — Verify Google Identity Services ID token via Google RS256 JWKS and create/return authenticated contributor session (`503` if unconfigured, `401` if invalid).
 - `GET /api/auth/me` — Authenticated contributor profile, stats, and contributions.
-- `PUT /api/auth/me` — Update display name, region, bio, and UI language preference.
+- `PUT /api/auth/me` — Update display name, region, bio, `preferred_ui_language`, `preferred_recipe_language`, and `onboarding_completed`.
 - `GET /api/contributors/{user_id}` — Public contributor profile and public recipes.
 
 ## Audio & Transcription Workflow
