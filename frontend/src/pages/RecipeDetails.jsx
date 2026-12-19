@@ -35,7 +35,7 @@ import RecipeImage from "../components/RecipeImage";
 import VoiceCookingMode from "../components/VoiceCookingMode";
 import { speakText, stopSpeaking } from "../utils/speech";
 import {
-  SUPPORTED_LANGUAGES,
+  RECIPE_CONTENT_LANGUAGES,
   getLanguageLabel,
   getLanguageShortName,
   getProvenanceLabel,
@@ -47,7 +47,7 @@ export default function RecipeDetails() {
   const { recipeId } = useParams();
   const navigate = useNavigate();
   const { setDraftRecipe, setEvidenceValidation, setStepValidation } = useWorkflow();
-  const { favorites, toggleFavorite, user, t } = usePreferences();
+  const { favorites, toggleFavorite, user } = usePreferences();
 
   const [recipe, setRecipe] = useState(null);
   const [loadedId, setLoadedId] = useState(null);
@@ -176,27 +176,6 @@ export default function RecipeDetails() {
       setScaledIngredients(res.ingredients || null);
     } catch {
       // Ignore transient scale error
-    }
-  };
-
-  const handleReadAloud = () => {
-    if (!recipe) return;
-    if (isReadingAloud) {
-      stopSpeaking();
-      setIsReadingAloud(false);
-      return;
-    }
-    const text = [
-      recipe.recipe_name,
-      ...(recipe.steps || []).map((s) => `Step ${s.step_number}. ${s.instruction}`),
-    ].join(". ");
-    setIsReadingAloud(true);
-    const ok = speakText(text, recipe.original_language, () =>
-      setIsReadingAloud(false)
-    );
-    if (!ok) {
-      setIsReadingAloud(false);
-      setError("Read-aloud speech synthesis is unavailable in this browser.");
     }
   };
 
@@ -337,7 +316,6 @@ export default function RecipeDetails() {
     );
   }
 
-  const isFav = favorites.includes(recipe.recipe_id);
   const canEditOwner =
     recipe.provenance === "curated_collection" && !recipe.contributor_id
       ? false
@@ -357,10 +335,200 @@ export default function RecipeDetails() {
   );
 
   return (
+    <RecipeDetailsBody
+      key={recipe.recipe_id}
+      recipe={recipe}
+      setRecipe={setRecipe}
+      related={related}
+      favorites={favorites}
+      toggleFavorite={toggleFavorite}
+      canEditOwner={canEditOwner}
+      user={user}
+      audioPlaybackUrl={audioPlaybackUrl}
+      timeline={timeline}
+      hasHeritageSection={hasHeritageSection}
+      voiceModeOpen={voiceModeOpen}
+      setVoiceModeOpen={setVoiceModeOpen}
+      isReadingAloud={isReadingAloud}
+      setIsReadingAloud={setIsReadingAloud}
+      scaledIngredients={scaledIngredients}
+      targetServings={targetServings}
+      handleScaleChange={handleScaleChange}
+      substitutions={substitutions}
+      question={question}
+      setQuestion={setQuestion}
+      askingAssistant={askingAssistant}
+      assistantReply={assistantReply}
+      handleAskAssistant={handleAskAssistant}
+      targetLang={targetLang}
+      setTargetLang={setTargetLang}
+      translating={translating}
+      translationResult={translationResult}
+      handleTranslate={handleTranslate}
+      handleSaveTranslation={handleSaveTranslation}
+      handleToggleVerified={handleToggleVerified}
+      handleToggleVisibility={handleToggleVisibility}
+      handleOpenInReview={handleOpenInReview}
+      handlePhotoUpload={handlePhotoUpload}
+      handleDelete={handleDelete}
+      updatingStatus={updatingStatus}
+      deleting={deleting}
+      uploadingPhoto={uploadingPhoto}
+      error={error}
+      setError={setError}
+      notice={notice}
+      navigate={navigate}
+    />
+  );
+}
+
+function RecipeDetailsBody({
+  recipe,
+  related,
+  favorites,
+  toggleFavorite,
+  canEditOwner,
+  user,
+  audioPlaybackUrl,
+  timeline,
+  hasHeritageSection,
+  voiceModeOpen,
+  setVoiceModeOpen,
+  isReadingAloud,
+  setIsReadingAloud,
+  scaledIngredients,
+  targetServings,
+  handleScaleChange,
+  substitutions,
+  question,
+  setQuestion,
+  askingAssistant,
+  assistantReply,
+  handleAskAssistant,
+  targetLang,
+  setTargetLang,
+  translating,
+  translationResult,
+  handleTranslate,
+  handleSaveTranslation,
+  handleToggleVerified,
+  handleToggleVisibility,
+  handleOpenInReview,
+  handlePhotoUpload,
+  handleDelete,
+  updatingStatus,
+  deleting,
+  uploadingPhoto,
+  error,
+  setError,
+  notice,
+  navigate,
+}) {
+  const { recipeLanguage, t } = usePreferences();
+  const [overrideLang, setOverrideLang] = useState(null);
+  const [viewTranslation, setViewTranslation] = useState(null);
+  const [viewTransLoading, setViewTransLoading] = useState(false);
+  const [viewTransError, setViewTransError] = useState("");
+
+  const effectiveSelectValue = overrideLang ?? recipeLanguage ?? "original";
+  const desiredLang =
+    effectiveSelectValue === "original"
+      ? recipe.original_language
+      : effectiveSelectValue;
+  const isTranslatedView = Boolean(
+    desiredLang &&
+      desiredLang !== "original" &&
+      desiredLang !== recipe.original_language
+  );
+
+  useEffect(() => {
+    let active = true;
+    if (!isTranslatedView) {
+      return () => {
+        active = false;
+      };
+    }
+
+    const loadTranslation = async () => {
+      await Promise.resolve();
+      if (!active) return;
+      setViewTransLoading(true);
+      setViewTransError("");
+      try {
+        const res = await translateRecipe({
+          recipe,
+          targetLanguage: desiredLang,
+        });
+        if (!active) return;
+        setViewTranslation(res);
+      } catch (err) {
+        if (!active) return;
+        setViewTranslation(null);
+        setViewTransError(
+          err?.message ||
+            `Translation to ${getLanguageLabel(desiredLang)} is unavailable.`
+        );
+      } finally {
+        if (active) setViewTransLoading(false);
+      }
+    };
+
+    loadTranslation();
+    return () => {
+      active = false;
+    };
+  }, [recipe, desiredLang, isTranslatedView]);
+
+  const activeTranslation =
+    isTranslatedView && viewTranslation?.target_language === desiredLang
+      ? viewTranslation
+      : null;
+
+  const displayTitle = activeTranslation?.translated_recipe_name || recipe.recipe_name;
+  const baseIngredients = recipe.ingredients || [];
+  const displayIngredients = activeTranslation?.translated_ingredients?.length
+    ? activeTranslation.translated_ingredients
+    : baseIngredients;
+  const displaySteps = activeTranslation?.translated_steps?.length
+    ? activeTranslation.translated_steps
+    : recipe.steps || [];
+
+  const activeLanguageCode = activeTranslation ? desiredLang : recipe.original_language;
+  const displayedRecipe = {
+    ...recipe,
+    recipe_name: displayTitle,
+    ingredients: displayIngredients,
+    steps: displaySteps,
+    original_language: activeLanguageCode,
+  };
+
+  const handleReadDisplayedAloud = () => {
+    if (isReadingAloud) {
+      stopSpeaking();
+      setIsReadingAloud(false);
+      return;
+    }
+    const text = [
+      displayTitle,
+      ...displaySteps.map((s) => `Step ${s.step_number}. ${s.instruction}`),
+    ].join(". ");
+    setIsReadingAloud(true);
+    const ok = speakText(text, activeLanguageCode, () =>
+      setIsReadingAloud(false)
+    );
+    if (!ok) {
+      setIsReadingAloud(false);
+      setError("Read-aloud speech synthesis is unavailable in this browser.");
+    }
+  };
+
+  const isFav = favorites.includes(recipe.recipe_id);
+
+  return (
     <div className="page-container">
       {voiceModeOpen && (
         <VoiceCookingMode
-          recipe={recipe}
+          recipe={displayedRecipe}
           onClose={() => setVoiceModeOpen(false)}
         />
       )}
@@ -380,7 +548,9 @@ export default function RecipeDetails() {
       <div className="page-header">
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 6 }}>
-            <span className="badge badge-aws">{getLanguageLabel(recipe.original_language)}</span>
+            <span className="badge badge-aws">
+              Original: {getLanguageLabel(recipe.original_language)}
+            </span>
             <span
               className={`badge ${
                 recipe.processing_status === "verified" ? "badge-verified" : "badge-draft"
@@ -397,6 +567,9 @@ export default function RecipeDetails() {
             {recipe.cooking_time && (
               <span className="badge badge-neutral">{recipe.cooking_time}</span>
             )}
+            {recipe.difficulty && (
+              <span className="badge badge-neutral">{recipe.difficulty}</span>
+            )}
             {recipe.occasion && (
               <span className="badge badge-demo">{recipe.occasion}</span>
             )}
@@ -409,7 +582,13 @@ export default function RecipeDetails() {
               <span className="badge badge-aws">Shared Family</span>
             )}
           </div>
-          <h1>{recipe.recipe_name}</h1>
+          <h1>{displayTitle}</h1>
+          {activeTranslation && (
+            <p style={{ margin: "2px 0 6px", fontSize: 13.5, color: "#7d6a5a" }}>
+              Original Dish Name: <strong>{recipe.recipe_name}</strong> (
+              {getLanguageLabel(recipe.original_language)})
+            </p>
+          )}
           <p>
             Recipe ID: <code>{recipe.recipe_id}</code>
             {recipe.contributor_id && (
@@ -438,7 +617,7 @@ export default function RecipeDetails() {
           <button
             type="button"
             className="secondary-btn"
-            onClick={handleReadAloud}
+            onClick={handleReadDisplayedAloud}
           >
             {isReadingAloud ? <VolumeX size={16} /> : <Volume2 size={16} />}
             {isReadingAloud ? t("stopReading") : t("readAloud")}
@@ -502,6 +681,76 @@ export default function RecipeDetails() {
           )}
         </div>
       </div>
+
+      {/* Per-Recipe Display Language Override Bar */}
+      <div className="recipe-lang-bar" role="region" aria-label="Recipe language selector">
+        <div className="recipe-lang-bar-left">
+          <Languages size={17} color="#a84e35" />
+          <div>
+            <strong>{t("recipeLanguageLabel")}:</strong>{" "}
+            <span className="field-hint">
+              {overrideLang !== null && overrideLang !== recipeLanguage
+                ? "Recipe override active (global default unchanged)"
+                : `Using preference (${recipeLanguage === "original" ? "Original" : getLanguageLabel(recipeLanguage)})`}
+            </span>
+          </div>
+        </div>
+
+        <div className="recipe-lang-bar-controls">
+          <select
+            className="select select-compact"
+            aria-label="Per-recipe display language"
+            value={effectiveSelectValue}
+            onChange={(e) => setOverrideLang(e.target.value)}
+          >
+            <option value="original">
+              Original ({getLanguageLabel(recipe.original_language)})
+            </option>
+            {RECIPE_CONTENT_LANGUAGES.filter((l) => l.code !== "original").map((lang) => (
+              <option key={lang.code} value={lang.code}>
+                {lang.name} ({lang.nativeName})
+              </option>
+            ))}
+          </select>
+          {overrideLang !== null && overrideLang !== recipeLanguage && (
+            <button
+              type="button"
+              className="ghost-btn btn-sm"
+              onClick={() => setOverrideLang(null)}
+            >
+              Use Default
+            </button>
+          )}
+        </div>
+      </div>
+
+      {isTranslatedView && viewTransLoading && (
+        <div className="alert alert-info">
+          <Loader2 size={16} className="spin" />
+          <span>Translating dish, ingredients, and steps into {getLanguageLabel(desiredLang)}...</span>
+        </div>
+      )}
+
+      {activeTranslation && !viewTransLoading && (
+        <div className="alert alert-success">
+          <CheckCircle2 size={16} />
+          <span>
+            Showing <strong>{getLanguageLabel(desiredLang)}</strong> view
+            {activeTranslation.cached ? " (Cached)" : ` (via ${activeTranslation.translation_provider || "Qwen"})`}.
+            Original dish name &amp; transcript remain preserved.
+          </span>
+        </div>
+      )}
+
+      {isTranslatedView && !viewTransLoading && viewTransError && (
+        <div className="alert alert-info">
+          <AlertCircle size={16} />
+          <span>
+            Translation to {getLanguageLabel(desiredLang)} is unavailable ({viewTransError}).
+            Showing preserved original ({getLanguageLabel(recipe.original_language)}).
+          </span>
+        </div>
+      )}
 
       {error && (
         <div className="alert alert-error">
@@ -596,7 +845,7 @@ export default function RecipeDetails() {
         <div className="card">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 10 }}>
             <h2 className="card-title" style={{ margin: 0 }}>
-              Ingredients ({recipe.ingredients?.length || 0})
+              Ingredients ({displayIngredients.length})
             </h2>
             <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
               <span className="field-hint">{t("scaleServings")}:</span>
@@ -625,13 +874,16 @@ export default function RecipeDetails() {
             inventing numbers during scaling.
           </p>
 
-          {(scaledIngredients || recipe.ingredients || []).length === 0 ? (
+          {displayIngredients.length === 0 ? (
             <p className="field-hint">No ingredients recorded.</p>
           ) : (
             <div style={{ display: "grid", gap: 10 }}>
-              {(scaledIngredients || recipe.ingredients).map((item, idx) => {
+              {displayIngredients.map((item, idx) => {
+                const origItem = baseIngredients[idx] || item;
                 const qty =
-                  scaledIngredients !== null ? item.scaled_quantity : item.quantity;
+                  scaledIngredients !== null
+                    ? (scaledIngredients[idx]?.scaled_quantity ?? item.quantity)
+                    : item.quantity;
                 return (
                   <div
                     key={idx}
@@ -654,7 +906,7 @@ export default function RecipeDetails() {
                           : "Quantity not specified"}
                       </div>
                     </div>
-                    {item.is_approximate && (
+                    {(origItem.is_approximate || item.is_approximate) && (
                       <span className="badge badge-approx">Andaaz / Approximate</span>
                     )}
                   </div>
@@ -665,14 +917,18 @@ export default function RecipeDetails() {
         </div>
 
         <div className="card">
-          <h2 className="card-title">Cooking Steps ({recipe.steps?.length || 0})</h2>
-          <p className="card-subtitle">Ordered instructions preserved from the original story.</p>
+          <h2 className="card-title">Cooking Steps ({displaySteps.length})</h2>
+          <p className="card-subtitle">
+            {activeTranslation
+              ? `Translated instructions in ${getLanguageLabel(desiredLang)} (original steps preserved).`
+              : "Ordered instructions preserved from the original story."}
+          </p>
 
-          {recipe.steps?.length === 0 ? (
+          {displaySteps.length === 0 ? (
             <p className="field-hint">No cooking steps recorded.</p>
           ) : (
             <div style={{ display: "grid", gap: 10 }}>
-              {recipe.steps.map((step) => (
+              {displaySteps.map((step) => (
                 <div key={step.step_number} className="step-item-card" style={{ marginBottom: 0 }}>
                   <span className="step-number-pill">Step {step.step_number}</span>
                   <p style={{ margin: "8px 0 0", lineHeight: 1.6 }}>{step.instruction}</p>
@@ -797,9 +1053,9 @@ export default function RecipeDetails() {
               onChange={(e) => setTargetLang(e.target.value)}
               disabled={translating}
             >
-              {SUPPORTED_LANGUAGES.map((lang) => (
+              {RECIPE_CONTENT_LANGUAGES.filter((l) => l.code !== "original").map((lang) => (
                 <option key={lang.code} value={lang.code}>
-                  {lang.name} ({lang.code})
+                  {lang.label} ({lang.nativeLabel})
                 </option>
               ))}
             </select>
@@ -824,6 +1080,7 @@ export default function RecipeDetails() {
               <div className="transcript-box">
                 <strong style={{ display: "block", marginBottom: 4 }}>
                   {translationResult.translated_recipe_name} ({translationResult.target_language})
+                  {translationResult.cached ? " · Cached" : ""}
                 </strong>
                 {translationResult.translated_transcript}
               </div>

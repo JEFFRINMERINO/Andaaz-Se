@@ -1,0 +1,32 @@
+{
+  "name": "Andaaz Se — Traditional Indian Recipes",
+  "short_name": "Andaaz Se",
+  "description": "Every recipe has a story. Preserve and explore multilingual traditional Indian recipes across English, Tamil, Hindi, Telugu, Malayalam, Kannada, and Bengali.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fbf8f2",
+  "theme_color": "#c04d28",
+  "categories": ["food", "lifestyle", "education"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

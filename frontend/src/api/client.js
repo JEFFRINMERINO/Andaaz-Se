@@ -332,6 +332,25 @@ export function loginAccount(payload) {
   });
 }
 
+export function fetchGoogleConfig() {
+  return requestJson("/api/auth/google/config");
+}
+
+export function loginWithGoogle({
+  idToken,
+  preferredUiLanguage = "en",
+  preferredRecipeLanguage = "original",
+}) {
+  return requestJson("/api/auth/google", {
+    method: "POST",
+    body: JSON.stringify({
+      id_token: idToken,
+      preferred_ui_language: preferredUiLanguage,
+      preferred_recipe_language: preferredRecipeLanguage,
+    }),
+  });
+}
+
 export function fetchMyProfile() {
   return requestJson("/api/auth/me");
 }

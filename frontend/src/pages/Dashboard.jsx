@@ -6,9 +6,11 @@ import {
   Clock,
   Compass,
   FileText,
+  Globe,
   Heart,
   Loader2,
   Mic,
+  Search,
   Sparkles,
   Upload,
 } from "lucide-react";
@@ -16,6 +18,7 @@ import { fetchHealth, fetchRecipes } from "../api/client";
 import RecipeImage from "../components/RecipeImage";
 import {
   SUB_REGIONS,
+  getLanguageLabel,
   getLanguageShortName,
   getProvenanceLabel,
 } from "../constants/languages";
@@ -43,12 +46,20 @@ const REGION_TAGLINES = {
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const { favorites, toggleFavorite, t } = usePreferences();
+  const {
+    favorites,
+    toggleFavorite,
+    recipeLanguage,
+    onboardingCompleted,
+    setOnboardingModalOpen,
+    t,
+  } = usePreferences();
   const [recipes, setRecipes] = useState([]);
   const [health, setHealth] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [quoteIndex, setQuoteIndex] = useState(0);
+  const [homeQuery, setHomeQuery] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -138,6 +149,26 @@ export default function Dashboard() {
     ...popularCurated.filter((r) => !favorites.includes(r.recipe_id)),
   ].slice(0, 3);
 
+  const popularIdSet = new Set(popularRecipes.map((r) => r.recipe_id));
+  const languageMatched =
+    recipeLanguage && recipeLanguage !== "original"
+      ? recipes.filter(
+          (r) =>
+            r.original_language === recipeLanguage &&
+            !recentIdSet.has(r.recipe_id)
+        )
+      : [];
+  const recommendedPool = recipes.filter(
+    (r) =>
+      Boolean(r.image_url) &&
+      !recentIdSet.has(r.recipe_id) &&
+      !popularIdSet.has(r.recipe_id)
+  );
+  const recommendedRecipes = [
+    ...languageMatched,
+    ...recommendedPool.filter((r) => r.original_language !== recipeLanguage),
+  ].slice(0, 3);
+
   // Genuine Family Heritage Stories (only real contributor-written stories, never fabricated)
   const familyStories = recipes
     .filter(
@@ -150,6 +181,16 @@ export default function Dashboard() {
 
   const countBySubRegion = (sr) =>
     recipes.filter((r) => r.sub_region === sr || r.region === sr).length;
+
+  const findRegionSample = (sr) =>
+    recipes.find((r) => (r.sub_region === sr || r.region === sr) && Boolean(r.image_url)) ||
+    null;
+
+  const handleHomeSearch = (e) => {
+    e.preventDefault();
+    const q = homeQuery.trim();
+    navigate(q ? `/library?q=${encodeURIComponent(q)}` : "/library");
+  };
 
   const heroPrefixLines = t("heroLeadPrefix").split("\n");
 
@@ -277,6 +318,45 @@ export default function Dashboard() {
         </div>
       </section>
 
+      {/* Food-Discovery Search Bar & Language Personalization Strip */}
+      <section className="home-discovery-bar" aria-label="Search heritage recipes">
+        <form className="home-search-card" onSubmit={handleHomeSearch}>
+          <Search size={19} className="home-search-icon" aria-hidden="true" />
+          <input
+            type="search"
+            className="home-search-input"
+            aria-label="Search traditional dishes, ingredients, or regions"
+            placeholder={t("searchPlaceholder")}
+            value={homeQuery}
+            onChange={(e) => setHomeQuery(e.target.value)}
+          />
+          <button type="submit" className="primary-btn btn-sm">
+            {t("navExplore")}
+          </button>
+        </form>
+
+        {!onboardingCompleted && (
+          <div className="welcome-onboard-banner">
+            <div className="welcome-onboard-copy">
+              <Globe size={18} color="#b84a27" />
+              <div>
+                <strong>{t("onboardingWelcome")}</strong>
+                <span>
+                  Set your App Display Language and Recipe Language independently.
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              className="secondary-btn btn-sm"
+              onClick={() => setOnboardingModalOpen(true)}
+            >
+              Choose Languages
+            </button>
+          </div>
+        )}
+      </section>
+
       {error && (
         <div className="alert alert-error" style={{ marginBottom: 20 }}>
           <span>{error}</span>
@@ -333,7 +413,7 @@ export default function Dashboard() {
             <span className="eyebrow">
               <Compass size={13} /> CULINARY GEOGRAPHY
             </span>
-            <h2 style={{ marginTop: 4 }}>Explore by region</h2>
+            <h2 style={{ marginTop: 4 }}>{t("exploreRegionsHeading")}</h2>
           </div>
           <button
             type="button"
@@ -346,22 +426,30 @@ export default function Dashboard() {
         </div>
 
         <div className="region-explore-grid">
-          {SUB_REGIONS.map((sr) => (
-            <button
-              key={sr}
-              type="button"
-              className="region-tile"
-              onClick={() => navigate(`/library?sub_region=${encodeURIComponent(sr)}`)}
-            >
-              <div className="region-tile-top">
-                <strong>{sr}</strong>
-                <span className="region-count-pill">
-                  {loading ? "—" : countBySubRegion(sr)}
-                </span>
-              </div>
-              <p>{REGION_TAGLINES[sr] || "Traditional regional recipes"}</p>
-            </button>
-          ))}
+          {SUB_REGIONS.map((sr) => {
+            const sample = findRegionSample(sr);
+            return (
+              <button
+                key={sr}
+                type="button"
+                className="region-tile"
+                onClick={() => navigate(`/library?sub_region=${encodeURIComponent(sr)}`)}
+              >
+                {sample && (
+                  <div className="region-tile-thumb">
+                    <RecipeImage recipe={sample} variant="card" />
+                  </div>
+                )}
+                <div className="region-tile-top">
+                  <strong>{sr}</strong>
+                  <span className="region-count-pill">
+                    {loading ? "—" : countBySubRegion(sr)}
+                  </span>
+                </div>
+                <p>{REGION_TAGLINES[sr] || "Traditional regional recipes"}</p>
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -373,7 +461,7 @@ export default function Dashboard() {
               <span className="eyebrow">
                 <Sparkles size={13} /> CELEBRATION & TRADITION
               </span>
-              <h2 style={{ marginTop: 4 }}>Festival &amp; seasonal collections</h2>
+              <h2 style={{ marginTop: 4 }}>{t("festivalHeading")}</h2>
             </div>
             <button
               type="button"
@@ -399,7 +487,7 @@ export default function Dashboard() {
               <span className="eyebrow">
                 <Heart size={13} /> ARCHIVE HIGHLIGHTS
               </span>
-              <h2 style={{ marginTop: 4 }}>Popular recipes</h2>
+              <h2 style={{ marginTop: 4 }}>{t("popularHeading")}</h2>
             </div>
             <button
               type="button"
@@ -417,6 +505,41 @@ export default function Dashboard() {
         </section>
       )}
 
+      {/* Recommended for Your Kitchen */}
+      {recommendedRecipes.length > 0 && (
+        <section className="home-band" aria-label="Recommended recipes">
+          <div className="recent-section-head">
+            <div>
+              <span className="eyebrow">
+                <Sparkles size={13} />{" "}
+                {recipeLanguage !== "original"
+                  ? `PREFERENCE: ${getLanguageLabel(recipeLanguage).toUpperCase()}`
+                  : "CURATED DISCOVERY"}
+              </span>
+              <h2 style={{ marginTop: 4 }}>{t("recommendedHeading")}</h2>
+            </div>
+            <button
+              type="button"
+              className="view-all-link"
+              onClick={() =>
+                navigate(
+                  recipeLanguage !== "original"
+                    ? `/library?lang=${encodeURIComponent(recipeLanguage)}`
+                    : "/library"
+                )
+              }
+            >
+              <span>{t("viewAllRecipes")}</span>
+              <ArrowRight size={16} />
+            </button>
+          </div>
+
+          <div className="recipe-grid">
+            {recommendedRecipes.map(renderRecipeCard)}
+          </div>
+        </section>
+      )}
+
       {/* 9. Family Heritage Stories */}
       <section className="home-band" aria-label="Family heritage stories">
         <div className="recent-section-head">
@@ -424,7 +547,7 @@ export default function Dashboard() {
             <span className="eyebrow">
               <FileText size={13} /> VOICES &amp; MEMORIES
             </span>
-            <h2 style={{ marginTop: 4 }}>Family heritage stories</h2>
+            <h2 style={{ marginTop: 4 }}>{t("storiesHeading")}</h2>
           </div>
           <button
             type="button"

@@ -4,6 +4,17 @@ export const SUPPORTED_LANGUAGES = [
   { code: "hi-IN", name: "Hindi", nativeName: "हिन्दी", region: "North India" },
 ];
 
+export const RECIPE_CONTENT_LANGUAGES = [
+  { code: "original", name: "Original Language", nativeName: "Original (Verbatim)" },
+  { code: "en-IN", name: "English", nativeName: "English" },
+  { code: "ta-IN", name: "Tamil", nativeName: "தமிழ்" },
+  { code: "hi-IN", name: "Hindi", nativeName: "हिन्दी" },
+  { code: "te-IN", name: "Telugu", nativeName: "తెలుగు" },
+  { code: "ml-IN", name: "Malayalam", nativeName: "മലയാളം" },
+  { code: "kn-IN", name: "Kannada", nativeName: "ಕನ್ನಡ" },
+  { code: "bn-IN", name: "Bengali", nativeName: "বাংলা" },
+];
+
 export const REGIONS = [
   "South India",
   "North India",
@@ -54,11 +65,15 @@ export function getProvenanceLabel(provenance) {
 }
 
 export function getLanguageLabel(code) {
-  const found = SUPPORTED_LANGUAGES.find((lang) => lang.code === code);
+  const found =
+    SUPPORTED_LANGUAGES.find((lang) => lang.code === code) ||
+    RECIPE_CONTENT_LANGUAGES.find((lang) => lang.code === code);
   return found ? `${found.name} (${found.nativeName})` : code || "Unknown";
 }
 
 export function getLanguageShortName(code) {
-  const found = SUPPORTED_LANGUAGES.find((lang) => lang.code === code);
+  const found =
+    SUPPORTED_LANGUAGES.find((lang) => lang.code === code) ||
+    RECIPE_CONTENT_LANGUAGES.find((lang) => lang.code === code);
   return found ? found.name : code || "Unknown";
 }

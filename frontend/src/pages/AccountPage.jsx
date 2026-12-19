@@ -5,10 +5,13 @@ import {
   BookOpen,
   CheckCircle2,
   Download,
+  Globe,
   Heart,
   Loader2,
   LogOut,
   Shield,
+  Smartphone,
+  Sparkles,
   User,
 } from "lucide-react";
 import {
@@ -20,8 +23,14 @@ import {
   registerAccount,
   updateMyProfile,
 } from "../api/client";
+import GoogleSignInButton from "../components/GoogleSignInButton";
 import RecipeImage from "../components/RecipeImage";
-import { REGIONS, getLanguageShortName, getProvenanceLabel } from "../constants/languages";
+import {
+  RECIPE_CONTENT_LANGUAGES,
+  REGIONS,
+  getLanguageShortName,
+  getProvenanceLabel,
+} from "../constants/languages";
 import { usePreferences } from "../context/usePreferences";
 import { UI_LANGUAGES } from "../i18n/translations";
 
@@ -36,6 +45,12 @@ export default function AccountPage() {
     favorites,
     uiLanguage,
     setUiLanguage,
+    recipeLanguage,
+    setRecipeLanguage,
+    setOnboardingModalOpen,
+    canInstallApp,
+    triggerPwaInstall,
+    t,
   } = usePreferences();
 
   const [mode, setMode] = useState("login");
@@ -123,6 +138,7 @@ export default function AccountPage() {
               region: form.region || null,
               bio: form.bio || null,
               preferred_ui_language: uiLanguage,
+              preferred_recipe_language: recipeLanguage,
             })
           : await loginAccount({
               username: form.username,
@@ -148,6 +164,7 @@ export default function AccountPage() {
         region: form.region || null,
         bio: form.bio || null,
         preferred_ui_language: uiLanguage,
+        preferred_recipe_language: recipeLanguage,
       });
       if (res?.user) {
         setAuthSession({ access_token: authToken, user: res.user });
@@ -246,6 +263,18 @@ export default function AccountPage() {
           </p>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <button
+            type="button"
+            className="secondary-btn"
+            onClick={() => setOnboardingModalOpen(true)}
+          >
+            <Sparkles size={16} /> Language Setup
+          </button>
+          {canInstallApp && (
+            <button type="button" className="secondary-btn" onClick={triggerPwaInstall}>
+              <Smartphone size={16} /> Install App
+            </button>
+          )}
           <button type="button" className="secondary-btn" onClick={handleExportBackup}>
             <Download size={16} /> Export JSON Backup
           </button>
@@ -349,44 +378,110 @@ export default function AccountPage() {
               {submitting ? <Loader2 size={16} className="spin" /> : null}
               {mode === "register" ? "Create Account" : "Sign In"}
             </button>
+
+            <div className="account-google-divider">
+              <span>or</span>
+            </div>
+
+            <GoogleSignInButton onSuccess={() => setNotice("Signed in with Google.")} />
           </form>
 
-          <div className="card">
-            <h2 className="card-title">
-              <Heart size={18} /> Saved Favorites ({favoriteRecipes.length})
-            </h2>
-            <p className="card-subtitle">
-              Guest favorites are saved locally; sign in to keep per-contributor favorites and
-              private family collections.
-            </p>
-            {favoriteRecipes.length === 0 ? (
-              <p className="field-hint">No favorite recipes marked yet.</p>
-            ) : (
-              <div className="sample-list">
-                {favoriteRecipes.map((r) => (
-                  <button
-                    type="button"
-                    key={r.recipe_id}
-                    className="sample-item"
-                    onClick={() => navigate(`/recipes/${r.recipe_id}`)}
-                  >
-                    <strong>{r.recipe_name}</strong>
-                    <span>{r.region || getLanguageShortName(r.original_language)}</span>
-                  </button>
-                ))}
+          <div style={{ display: "grid", gap: 18 }}>
+            <div className="card">
+              <h2 className="card-title">
+                <Globe size={18} /> Language Preferences
+              </h2>
+              <p className="card-subtitle">
+                Customize your interface language independently from the language used to display recipe ingredients and steps.
+              </p>
+
+              <div className="field-group">
+                <label className="field-label" htmlFor="guest-ui-lang">
+                  {t("uiLanguageLabel")}
+                </label>
+                <select
+                  id="guest-ui-lang"
+                  className="select"
+                  value={uiLanguage}
+                  onChange={(e) => setUiLanguage(e.target.value)}
+                >
+                  {UI_LANGUAGES.map((l) => (
+                    <option key={l.code} value={l.code}>
+                      {l.label} ({l.nativeLabel})
+                    </option>
+                  ))}
+                </select>
               </div>
-            )}
+
+              <div className="field-group">
+                <label className="field-label" htmlFor="guest-recipe-lang">
+                  {t("recipeLanguageLabel")}
+                </label>
+                <select
+                  id="guest-recipe-lang"
+                  className="select"
+                  value={recipeLanguage}
+                  onChange={(e) => setRecipeLanguage(e.target.value)}
+                >
+                  {RECIPE_CONTENT_LANGUAGES.map((l) => (
+                    <option key={l.code} value={l.code}>
+                      {l.name} ({l.nativeName})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="card">
+              <h2 className="card-title">
+                <Heart size={18} /> Saved Favorites ({favoriteRecipes.length})
+              </h2>
+              <p className="card-subtitle">
+                Guest favorites are saved locally; sign in to keep per-contributor favorites and
+                private family collections.
+              </p>
+              {favoriteRecipes.length === 0 ? (
+                <p className="field-hint">No favorite recipes marked yet.</p>
+              ) : (
+                <div className="sample-list">
+                  {favoriteRecipes.map((r) => (
+                    <button
+                      type="button"
+                      key={r.recipe_id}
+                      className="sample-item"
+                      onClick={() => navigate(`/recipes/${r.recipe_id}`)}
+                    >
+                      <strong>{r.recipe_name}</strong>
+                      <span>{r.region || getLanguageShortName(r.original_language)}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       ) : (
         <div className="two-col-grid">
           <form className="card" onSubmit={handleProfileSave}>
-            <h2 className="card-title">Contributor Profile ({user.username})</h2>
-            <p className="card-subtitle">
-              Contributions: <strong>{profileData?.stats?.total_contributions ?? 0}</strong> ·
-              Public: <strong>{profileData?.stats?.public_contributions ?? 0}</strong> ·
-              Private: <strong>{profileData?.stats?.private_contributions ?? 0}</strong>
-            </p>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
+              {user.avatar_url && (
+                <img
+                  src={user.avatar_url}
+                  alt={user.display_name || user.username}
+                  className="account-avatar-lg"
+                />
+              )}
+              <div>
+                <h2 className="card-title" style={{ marginBottom: 4 }}>
+                  Contributor Profile ({user.username})
+                </h2>
+                <p className="card-subtitle" style={{ marginBottom: 0 }}>
+                  Contributions: <strong>{profileData?.stats?.total_contributions ?? 0}</strong> ·
+                  Public: <strong>{profileData?.stats?.public_contributions ?? 0}</strong> ·
+                  Private: <strong>{profileData?.stats?.private_contributions ?? 0}</strong>
+                </p>
+              </div>
+            </div>
 
             <div className="field-group">
               <label className="field-label" htmlFor="prof-display">Display Name</label>
@@ -414,7 +509,9 @@ export default function AccountPage() {
             </div>
 
             <div className="field-group">
-              <label className="field-label" htmlFor="prof-ui-lang">Preferred Interface Language</label>
+              <label className="field-label" htmlFor="prof-ui-lang">
+                {t("uiLanguageLabel")}
+              </label>
               <select
                 id="prof-ui-lang"
                 className="select"
@@ -424,6 +521,24 @@ export default function AccountPage() {
                 {UI_LANGUAGES.map((l) => (
                   <option key={l.code} value={l.code}>
                     {l.label} ({l.nativeLabel})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="field-group">
+              <label className="field-label" htmlFor="prof-recipe-lang">
+                {t("recipeLanguageLabel")}
+              </label>
+              <select
+                id="prof-recipe-lang"
+                className="select"
+                value={recipeLanguage}
+                onChange={(e) => setRecipeLanguage(e.target.value)}
+              >
+                {RECIPE_CONTENT_LANGUAGES.map((l) => (
+                  <option key={l.code} value={l.code}>
+                    {l.name} ({l.nativeName})
                   </option>
                 ))}
               </select>
