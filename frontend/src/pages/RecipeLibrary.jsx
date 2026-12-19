@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { motion } from "motion/react";
 import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
   Heart,
-  Loader2,
   Mic,
   Search,
 } from "lucide-react";
 import { discoverRecipes } from "../api/client";
+import { RecipeCardSkeleton, StaggerGrid } from "../components/MotionPrimitives";
 import RecipeImage from "../components/RecipeImage";
 import {
   CATEGORIES,
@@ -356,10 +357,7 @@ export default function RecipeLibrary({ cookbookMode = false }) {
       )}
 
       {loading ? (
-        <div className="card" style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <Loader2 size={18} className="spin" />
-          <span>Searching recipe archive...</span>
-        </div>
+        <RecipeCardSkeleton count={6} />
       ) : data.items.length === 0 ? (
         <div className="empty-state">
           <BookOpen size={36} color="#a84e35" />
@@ -382,7 +380,7 @@ export default function RecipeLibrary({ cookbookMode = false }) {
         </div>
       ) : (
         <>
-          <div className="recipe-grid">
+          <StaggerGrid className="recipe-grid">
             {data.items.map((recipe) => {
               const approxCount = (recipe.ingredients || []).filter(
                 (i) => i.is_approximate
@@ -390,9 +388,20 @@ export default function RecipeLibrary({ cookbookMode = false }) {
               const isFav = favorites.includes(recipe.recipe_id);
 
               return (
-                <div
+                <motion.div
                   key={recipe.recipe_id}
                   className="recipe-card"
+                  variants={{
+                    hidden: { opacity: 0, y: 16, scale: 0.985 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                      transition: { duration: 0.36, ease: [0.22, 1, 0.36, 1] },
+                    },
+                  }}
+                  whileHover={{ y: -5, transition: { duration: 0.2, ease: "easeOut" } }}
+                  whileTap={{ scale: 0.99 }}
                   onClick={() => navigate(`/recipes/${recipe.recipe_id}`)}
                   role="button"
                   tabIndex={0}
@@ -428,17 +437,18 @@ export default function RecipeLibrary({ cookbookMode = false }) {
                         >
                           {getProvenanceLabel(recipe.provenance)}
                         </span>
-                        <button
+                        <motion.button
                           type="button"
                           className={`fav-icon-btn ${isFav ? "active" : ""}`}
                           aria-label={isFav ? "Remove favorite" : "Add favorite"}
+                          whileTap={{ scale: 1.2 }}
                           onClick={(e) => {
                             e.stopPropagation();
                             toggleFavorite(recipe.recipe_id);
                           }}
                         >
                           <Heart size={14} fill={isFav ? "currentColor" : "none"} />
-                        </button>
+                        </motion.button>
                       </div>
                     </div>
 
@@ -456,10 +466,10 @@ export default function RecipeLibrary({ cookbookMode = false }) {
                       </span>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
-          </div>
+          </StaggerGrid>
 
           {data.total_pages > 1 && (
             <div className="pagination-bar" role="navigation" aria-label="Pagination">

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -143,8 +144,21 @@ export default function VoiceCookingMode({ recipe, onClose }) {
   };
 
   return (
-    <div className="voice-modal-backdrop" role="dialog" aria-modal="true" aria-label="Voice Cooking Mode">
-      <div className="voice-modal">
+    <motion.div
+      className="voice-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Voice Cooking Mode"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.2 }}
+    >
+      <motion.div
+        className="voice-modal"
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+      >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
           <div>
             <span className="eyebrow">HANDS-FREE VOICE COOKING MODE</span>
@@ -307,7 +321,7 @@ export default function VoiceCookingMode({ recipe, onClose }) {
             </div>
           </div>
         )}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

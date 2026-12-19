@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { motion } from "motion/react";
 import {
   ArrowRight,
   BookOpen,
@@ -8,13 +9,20 @@ import {
   FileText,
   Globe,
   Heart,
-  Loader2,
   Mic,
   Search,
   Sparkles,
   Upload,
 } from "lucide-react";
 import { fetchHealth, fetchRecipes } from "../api/client";
+import CookingPotHero3D from "../components/CookingPotHero3D";
+import {
+  FloatingHeritageAccent,
+  RecipeCardSkeleton,
+  RevealSection,
+  StaggerGrid,
+} from "../components/MotionPrimitives";
+import QuoteStorySlider from "../components/QuoteStorySlider";
 import RecipeImage from "../components/RecipeImage";
 import {
   SUB_REGIONS,
@@ -24,14 +32,7 @@ import {
 } from "../constants/languages";
 import { usePreferences } from "../context/usePreferences";
 
-const FAMILY_FOOD_QUOTES = [
-  "Some recipes feed the stomach. Some recipes feed the soul.",
-  "A grandmother's love is often measured in a pinch of salt and a handful of memories.",
-  "Every family has a secret ingredient. Sometimes, it's love.",
-  "The taste may fade from memory, but a recipe keeps the story alive.",
-  "Recipes are memories passed down, one generation at a time.",
-  "Behind every traditional dish, there is a story worth preserving.",
-];
+const HERO_EASE = [0.22, 1, 0.36, 1];
 
 const REGION_TAGLINES = {
   "Tamil Nadu": "Tiffin staples, sambar, rasam & filter kaapi",
@@ -58,7 +59,6 @@ export default function Dashboard() {
   const [health, setHealth] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [quoteIndex, setQuoteIndex] = useState(0);
   const [homeQuery, setHomeQuery] = useState("");
 
   useEffect(() => {
@@ -82,13 +82,6 @@ export default function Dashboard() {
     return () => {
       active = false;
     };
-  }, []);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setQuoteIndex((prev) => (prev + 1) % FAMILY_FOOD_QUOTES.length);
-    }, 7500);
-    return () => clearInterval(timer);
   }, []);
 
   const uniqueLanguages = new Set(
@@ -201,9 +194,20 @@ export default function Dashboard() {
     const description = recipe.recipe_story || recipe.original_transcript || "";
 
     return (
-      <article
+      <motion.article
         key={recipe.recipe_id}
         className="recipe-card"
+        variants={{
+          hidden: { opacity: 0, y: 18, scale: 0.985 },
+          visible: {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            transition: { duration: 0.42, ease: HERO_EASE },
+          },
+        }}
+        whileHover={{ y: -5, transition: { duration: 0.2, ease: "easeOut" } }}
+        whileTap={{ scale: 0.99 }}
         onClick={() => navigate(`/recipes/${recipe.recipe_id}`)}
         role="button"
         tabIndex={0}
@@ -216,18 +220,20 @@ export default function Dashboard() {
       >
         <div className="recipe-card-media">
           <RecipeImage recipe={recipe} variant="card" />
-          <button
+          <motion.button
             type="button"
             className={`card-fav-btn ${isFav ? "active" : ""}`}
             aria-label={isFav ? "Remove from favourites" : "Add to favourites"}
             aria-pressed={isFav}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.86 }}
             onClick={(e) => {
               e.stopPropagation();
               toggleFavorite(recipe.recipe_id);
             }}
           >
             <Heart size={15} fill={isFav ? "currentColor" : "none"} />
-          </button>
+          </motion.button>
         </div>
 
         <div className="recipe-info">
@@ -246,26 +252,42 @@ export default function Dashboard() {
           <h3>{recipe.recipe_name}</h3>
           <p className="recipe-excerpt">{description}</p>
         </div>
-      </article>
+      </motion.article>
     );
   };
 
   return (
     <div className="page-container home-page-container">
-      {/* 1-3. Hero Banner & Actions */}
-      <section className="hero-banner" aria-label="Andaaz Se Heritage Hero">
-        <div className="hero-media-layer" aria-hidden="true">
-          <RecipeImage
-            src="/images/hero-feast.webp"
-            alt="Traditional Indian bowls with steamed rice and curries"
-            variant="hero-backdrop"
-            eager
-          />
-          <div className="hero-overlay-gradient" />
-        </div>
+      {/* A. Interactive 3D Hero Centerpiece */}
+      <section className="hero-banner hero-3d-layout" aria-label="Andaaz Se Heritage Hero">
+        <FloatingHeritageAccent variant="leaf" className="hero-float-motif" />
 
-        <div className="hero-banner-content">
-          <h1 className="hero-headline">
+        <motion.div
+          className="hero-banner-content"
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.08 } },
+          }}
+        >
+          <motion.span
+            className="hero-eyebrow-pill"
+            variants={{
+              hidden: { opacity: 0, y: 10 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: HERO_EASE } },
+            }}
+          >
+            <Sparkles size={13} /> {t("heroEyebrow")}
+          </motion.span>
+
+          <motion.h1
+            className="hero-headline"
+            variants={{
+              hidden: { opacity: 0, y: 16 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.52, ease: HERO_EASE } },
+            }}
+          >
             {heroPrefixLines.map((line, i) => (
               <span key={i}>
                 {line}
@@ -273,53 +295,62 @@ export default function Dashboard() {
               </span>
             ))}
             <em className="hero-story-accent">{t("heroLeadAccent")}</em>
-          </h1>
+          </motion.h1>
 
-          <p className="hero-subtitle">{t("heroDesc")}</p>
+          <motion.p
+            className="hero-subtitle"
+            variants={{
+              hidden: { opacity: 0, y: 14 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: HERO_EASE } },
+            }}
+          >
+            {t("heroDesc")}
+          </motion.p>
 
-          <div className="hero-cta-row">
-            <button
+          <motion.div
+            className="hero-cta-row"
+            variants={{
+              hidden: { opacity: 0, y: 12 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.48, ease: HERO_EASE } },
+            }}
+          >
+            <motion.button
               type="button"
               className="hero-btn-primary"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => navigate("/library")}
+            >
+              <Compass size={17} /> {t("exploreLibraryBtn")}
+            </motion.button>
+            <motion.button
+              type="button"
+              className="hero-btn-outline"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
               onClick={() => navigate("/record")}
             >
               <Mic size={17} /> {t("recordBtn")}
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               type="button"
-              className="hero-btn-outline"
+              className="hero-btn-ghost"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.97 }}
               onClick={() => navigate("/upload")}
             >
-              <Upload size={17} /> {t("uploadBtn")}
-            </button>
-          </div>
+              <Upload size={15} /> {t("uploadBtn")}
+            </motion.button>
+          </motion.div>
+        </motion.div>
+
+        <div className="hero-3d-column">
+          <CookingPotHero3D />
         </div>
       </section>
 
-      {/* 4. Rotating Heart-Touching Quotes */}
-      <section className="quote-strip" aria-live="polite" aria-label="Culinary family quotes">
-        <p className="quote-text">
-          <span className="quote-mark" aria-hidden="true">“</span>
-          {FAMILY_FOOD_QUOTES[quoteIndex]}
-          <span className="quote-mark" aria-hidden="true">”</span>
-        </p>
-        <div className="quote-dots" role="tablist" aria-label="Select quote">
-          {FAMILY_FOOD_QUOTES.map((_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              role="tab"
-              aria-selected={idx === quoteIndex}
-              aria-label={`Quote ${idx + 1} of ${FAMILY_FOOD_QUOTES.length}`}
-              className={`quote-dot ${idx === quoteIndex ? "active" : ""}`}
-              onClick={() => setQuoteIndex(idx)}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* Food-Discovery Search Bar & Language Personalization Strip */}
-      <section className="home-discovery-bar" aria-label="Search heritage recipes">
+      {/* Food-Discovery Search Bar & Welcome Personalization Strip */}
+      <RevealSection className="home-discovery-bar" aria-label="Search heritage recipes" style={{ marginTop: 24 }}>
         <form className="home-search-card" onSubmit={handleHomeSearch}>
           <Search size={19} className="home-search-icon" aria-hidden="true" />
           <input
@@ -330,9 +361,13 @@ export default function Dashboard() {
             value={homeQuery}
             onChange={(e) => setHomeQuery(e.target.value)}
           />
-          <button type="submit" className="primary-btn btn-sm">
+          <motion.button
+            type="submit"
+            className="primary-btn btn-sm"
+            whileTap={{ scale: 0.96 }}
+          >
             {t("navExplore")}
-          </button>
+          </motion.button>
         </form>
 
         {!onboardingCompleted && (
@@ -355,7 +390,10 @@ export default function Dashboard() {
             </button>
           </div>
         )}
-      </section>
+      </RevealSection>
+
+      {/* Special Feature: Synchronized Quote & Food Slider */}
+      <QuoteStorySlider />
 
       {error && (
         <div className="alert alert-error" style={{ marginBottom: 20 }}>
@@ -363,8 +401,8 @@ export default function Dashboard() {
         </div>
       )}
 
-      {/* 5. Recently Added Recipes */}
-      <section className="recent-section">
+      {/* C. Featured & Recently Added Recipes */}
+      <RevealSection className="recent-section">
         <div className="recent-section-head">
           <h2>{t("recentHeading")}</h2>
           <button
@@ -378,10 +416,7 @@ export default function Dashboard() {
         </div>
 
         {loading ? (
-          <div className="card" style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <Loader2 size={18} className="spin" />
-            <span>Loading preserved recipes...</span>
-          </div>
+          <RecipeCardSkeleton count={6} />
         ) : recentRecipes.length === 0 ? (
           <div className="empty-state">
             <BookOpen size={36} color="#b84a27" />
@@ -400,14 +435,14 @@ export default function Dashboard() {
             </button>
           </div>
         ) : (
-          <div className="recipe-grid">
+          <StaggerGrid className="recipe-grid">
             {recentRecipes.map(renderRecipeCard)}
-          </div>
+          </StaggerGrid>
         )}
-      </section>
+      </RevealSection>
 
-      {/* 6. Explore by Region */}
-      <section className="home-band" aria-label="Explore by region">
+      {/* B. Regional Cuisine Explorer */}
+      <RevealSection className="home-band" aria-label="Explore by region">
         <div className="recent-section-head">
           <div>
             <span className="eyebrow">
@@ -425,14 +460,20 @@ export default function Dashboard() {
           </button>
         </div>
 
-        <div className="region-explore-grid">
+        <StaggerGrid className="region-explore-grid">
           {SUB_REGIONS.map((sr) => {
             const sample = findRegionSample(sr);
             return (
-              <button
+              <motion.button
                 key={sr}
                 type="button"
                 className="region-tile"
+                variants={{
+                  hidden: { opacity: 0, y: 14 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.36, ease: HERO_EASE } },
+                }}
+                whileHover={{ y: -4, transition: { duration: 0.18 } }}
+                whileTap={{ scale: 0.985 }}
                 onClick={() => navigate(`/library?sub_region=${encodeURIComponent(sr)}`)}
               >
                 {sample && (
@@ -447,15 +488,15 @@ export default function Dashboard() {
                   </span>
                 </div>
                 <p>{REGION_TAGLINES[sr] || "Traditional regional recipes"}</p>
-              </button>
+              </motion.button>
             );
           })}
-        </div>
-      </section>
+        </StaggerGrid>
+      </RevealSection>
 
-      {/* 7. Festival & Seasonal Collections */}
+      {/* Festival & Seasonal Collections */}
       {festivalRecipes.length > 0 && (
-        <section className="home-band" aria-label="Festival and seasonal collections">
+        <RevealSection className="home-band" aria-label="Festival and seasonal collections">
           <div className="recent-section-head">
             <div>
               <span className="eyebrow">
@@ -473,15 +514,15 @@ export default function Dashboard() {
             </button>
           </div>
 
-          <div className="recipe-grid">
+          <StaggerGrid className="recipe-grid">
             {festivalRecipes.map(renderRecipeCard)}
-          </div>
-        </section>
+          </StaggerGrid>
+        </RevealSection>
       )}
 
-      {/* 8. Popular Recipes */}
+      {/* Popular Recipes */}
       {popularRecipes.length > 0 && (
-        <section className="home-band" aria-label="Popular recipes">
+        <RevealSection className="home-band" aria-label="Popular recipes">
           <div className="recent-section-head">
             <div>
               <span className="eyebrow">
@@ -499,15 +540,15 @@ export default function Dashboard() {
             </button>
           </div>
 
-          <div className="recipe-grid">
+          <StaggerGrid className="recipe-grid">
             {popularRecipes.map(renderRecipeCard)}
-          </div>
-        </section>
+          </StaggerGrid>
+        </RevealSection>
       )}
 
       {/* Recommended for Your Kitchen */}
       {recommendedRecipes.length > 0 && (
-        <section className="home-band" aria-label="Recommended recipes">
+        <RevealSection className="home-band" aria-label="Recommended recipes">
           <div className="recent-section-head">
             <div>
               <span className="eyebrow">
@@ -534,14 +575,14 @@ export default function Dashboard() {
             </button>
           </div>
 
-          <div className="recipe-grid">
+          <StaggerGrid className="recipe-grid">
             {recommendedRecipes.map(renderRecipeCard)}
-          </div>
-        </section>
+          </StaggerGrid>
+        </RevealSection>
       )}
 
-      {/* 9. Family Heritage Stories */}
-      <section className="home-band" aria-label="Family heritage stories">
+      {/* D. Family Heritage Section (Emotional Preservation Narrative + Real Stories) */}
+      <RevealSection className="home-band" aria-label="Family heritage stories">
         <div className="recent-section-head">
           <div>
             <span className="eyebrow">
@@ -559,12 +600,38 @@ export default function Dashboard() {
           </button>
         </div>
 
-        {familyStories.length > 0 ? (
-          <div className="story-grid">
+        <div className="heritage-mission-banner">
+          <div className="heritage-mission-copy">
+            <h3>Why digital preservation matters</h3>
+            <p>
+              Indian home cooking is rarely written down in strict tablespoons. It lives in elders&apos;
+              voices, regional names, sensory cues, and &ldquo;andaaz&rdquo; measurements. Andaaz Se
+              preserves original transcripts verbatim alongside translations so family memory outlives the moment.
+            </p>
+          </div>
+          <div className="heritage-mission-pillars">
+            <div className="heritage-pillar">
+              <strong>Original Voices Intact</strong>
+              <span>Regional scripts &amp; spoken transcripts never overwritten</span>
+            </div>
+            <div className="heritage-pillar">
+              <strong>Andaaz Preserved</strong>
+              <span>Approximate hand-measures kept honest without invented numbers</span>
+            </div>
+          </div>
+        </div>
+
+        {familyStories.length > 0 && (
+          <StaggerGrid className="story-grid" style={{ marginTop: 18 }}>
             {familyStories.map((r) => (
-              <article
+              <motion.article
                 key={r.recipe_id}
                 className="story-card"
+                variants={{
+                  hidden: { opacity: 0, y: 16 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: HERO_EASE } },
+                }}
+                whileHover={{ y: -4 }}
                 onClick={() => navigate(`/recipes/${r.recipe_id}`)}
                 role="button"
                 tabIndex={0}
@@ -587,38 +654,55 @@ export default function Dashboard() {
                     {r.recipe_story || r.heritage_timeline?.recipe_history}
                   </p>
                 </div>
-              </article>
+              </motion.article>
             ))}
-          </div>
-        ) : (
-          <div className="story-invite-card">
-            <div>
-              <h3>Preserve a genuine family recipe story</h3>
-              <p>
-                Curated dishes never fabricate grandmother memories. Record your
-                elders&apos; own words, attach their attribution, and capture the
-                story behind the dish without altering measurements or ingredients.
-              </p>
-            </div>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <button
-                type="button"
-                className="primary-btn"
-                onClick={() => navigate("/record")}
-              >
-                <Mic size={16} /> Record Story
-              </button>
-              <button
-                type="button"
-                className="secondary-btn"
-                onClick={() => navigate("/transcript-review")}
-              >
-                <FileText size={16} /> {t("enterTranscriptBtn")}
-              </button>
-            </div>
-          </div>
+          </StaggerGrid>
         )}
-      </section>
+      </RevealSection>
+
+      {/* E. Final Call to Action */}
+      <RevealSection className="home-band final-cta-section" aria-label="Preserve a family recipe call to action">
+        <div className="final-cta-card">
+          <FloatingHeritageAccent variant="cardamom" className="cta-float-motif" />
+          <div className="final-cta-copy">
+            <span className="eyebrow" style={{ color: "#f1b785" }}>
+              <Sparkles size={13} /> PASS IT ON BEFORE IT FADES
+            </span>
+            <h2>Preserve a dish in your family&apos;s own voice today.</h2>
+            <p>
+              Sit beside your mother, father, or grandparents, press record in their native language,
+              and let Andaaz Se structure ingredients, steps, and memories without losing a single detail.
+            </p>
+          </div>
+          <div className="final-cta-actions">
+            <motion.button
+              type="button"
+              className="hero-btn-primary"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => navigate("/record")}
+            >
+              <Mic size={17} /> {t("recordBtn")}
+            </motion.button>
+            <motion.button
+              type="button"
+              className="hero-btn-outline"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => navigate("/upload")}
+            >
+              <Upload size={16} /> {t("uploadBtn")}
+            </motion.button>
+            <button
+              type="button"
+              className="hero-btn-ghost"
+              onClick={() => navigate("/transcript-review")}
+            >
+              <FileText size={15} /> {t("enterTranscriptBtn")}
+            </button>
+          </div>
+        </div>
+      </RevealSection>
 
       {/* 10. Elegant Editorial Footer */}
       <footer className="home-heritage-footer expanded">

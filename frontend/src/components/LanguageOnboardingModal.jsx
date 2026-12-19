@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check, Languages, Sparkles, X } from "lucide-react";
 import { RECIPE_CONTENT_LANGUAGES } from "../constants/languages";
 import { usePreferences } from "../context/usePreferences";
@@ -17,8 +18,6 @@ export default function LanguageOnboardingModal({ isOpen, onClose }) {
   const [selectedRecipe, setSelectedRecipe] = useState(recipeLanguage);
   const [saving, setSaving] = useState(false);
 
-  if (!isOpen) return null;
-
   const handleFinish = async () => {
     setSaving(true);
     try {
@@ -34,13 +33,25 @@ export default function LanguageOnboardingModal({ isOpen, onClose }) {
   };
 
   return (
-    <div
-      className="onboarding-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Language preferences onboarding"
-    >
-      <div className="onboarding-modal">
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          className="onboarding-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Language preferences onboarding"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+        >
+          <motion.div
+            className="onboarding-modal"
+            initial={{ opacity: 0, scale: 0.96, y: 14 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 10 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          >
         <div className="onboarding-head">
           <div>
             <span className="eyebrow">
@@ -163,7 +174,9 @@ export default function LanguageOnboardingModal({ isOpen, onClose }) {
             </div>
           </div>
         )}
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
