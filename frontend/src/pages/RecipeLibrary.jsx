@@ -22,25 +22,28 @@ import {
 } from "../constants/languages";
 import { usePreferences } from "../context/usePreferences";
 
-export default function RecipeLibrary() {
+export default function RecipeLibrary({ cookbookMode = false }) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { favorites, toggleFavorite, t } = usePreferences();
+  const { favorites, toggleFavorite, user, t } = usePreferences();
 
   const urlQuery = searchParams.get("q") || "";
   const urlFavs = searchParams.get("favorites") === "true";
   const urlRegion = searchParams.get("region") || "";
   const urlSubRegion = searchParams.get("sub_region") || "";
   const urlCategory = searchParams.get("category") || "";
+  const urlLang = searchParams.get("lang") || "";
 
   const [searchQuery, setSearchQuery] = useState(urlQuery);
   const [ingredientFilter, setIngredientFilter] = useState("");
-  const [selectedLanguage, setSelectedLanguage] = useState("");
+  const [selectedLanguage, setSelectedLanguage] = useState(urlLang);
   const [selectedRegion, setSelectedRegion] = useState(urlRegion);
   const [selectedSubRegion, setSelectedSubRegion] = useState(urlSubRegion);
   const [selectedCategory, setSelectedCategory] = useState(urlCategory);
   const [selectedDietary, setSelectedDietary] = useState("");
-  const [selectedProvenance, setSelectedProvenance] = useState("");
+  const [selectedProvenance, setSelectedProvenance] = useState(
+    cookbookMode ? "family_contributed" : ""
+  );
   const [favoritesOnly, setFavoritesOnly] = useState(urlFavs);
   const [page, setPage] = useState(1);
 
@@ -51,12 +54,23 @@ export default function RecipeLibrary() {
       setSelectedRegion(urlRegion);
       setSelectedSubRegion(urlSubRegion);
       setSelectedCategory(urlCategory);
+      setSelectedLanguage(urlLang);
+      setSelectedProvenance(cookbookMode ? "family_contributed" : "");
       setPage(1);
     });
     return () => {
       void id;
     };
-  }, [urlQuery, urlFavs, urlRegion, urlSubRegion, urlCategory, searchParams]);
+  }, [
+    urlQuery,
+    urlFavs,
+    urlRegion,
+    urlSubRegion,
+    urlCategory,
+    urlLang,
+    cookbookMode,
+    searchParams,
+  ]);
 
   const [data, setData] = useState({
     items: [],
@@ -121,7 +135,7 @@ export default function RecipeLibrary() {
     setSelectedSubRegion("");
     setSelectedCategory("");
     setSelectedDietary("");
-    setSelectedProvenance("");
+    setSelectedProvenance(cookbookMode ? "family_contributed" : "");
     setFavoritesOnly(false);
     setPage(1);
   };
@@ -134,7 +148,7 @@ export default function RecipeLibrary() {
     selectedSubRegion ||
     selectedCategory ||
     selectedDietary ||
-    selectedProvenance ||
+    (!cookbookMode && selectedProvenance) ||
     favoritesOnly;
 
   return (
@@ -142,10 +156,22 @@ export default function RecipeLibrary() {
       <div className="page-header">
         <div>
           <span className="eyebrow">
-            <BookOpen size={14} /> ARCHIVE & DISCOVERY
+            <BookOpen size={14} /> {cookbookMode ? "FAMILY COOKBOOK" : "ARCHIVE & DISCOVERY"}
           </span>
-          <h1>{t("libraryTitle")}</h1>
-          <p>{t("librarySub")}</p>
+          <h1>
+            {cookbookMode
+              ? user
+                ? `${user.display_name || user.username} — ${t("navCookbook")}`
+                : t("navCookbook")
+              : favoritesOnly
+                ? t("navFavourites")
+                : t("libraryTitle")}
+          </h1>
+          <p>
+            {cookbookMode
+              ? "Family-contributed dishes, voice stories, and preserved kitchen traditions."
+              : t("librarySub")}
+          </p>
         </div>
         <button
           type="button"
@@ -422,6 +448,8 @@ export default function RecipeLibrary() {
                     <div className="recipe-card-footer">
                       <span>
                         {recipe.ingredients?.length || 0} ing · {recipe.steps?.length || 0} steps
+                        {recipe.cooking_time ? ` · ${recipe.cooking_time}` : ""}
+                        {recipe.difficulty ? ` · ${recipe.difficulty}` : ""}
                       </span>
                       <span style={{ color: "#a84e35", fontWeight: 600 }}>
                         View →

@@ -1869,3 +1869,559 @@ button:disabled {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ================================
+   APP SHELL, PWA & DUAL-LANGUAGE UI
+   ================================ */
+
+.header-lang-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid #dfd3c2;
+  background: #fff8ef;
+  color: #493126;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: all 0.16s ease;
+}
+
+.header-lang-chip:hover {
+  border-color: #b84a27;
+  background: #f5e9df;
+  color: #b84a27;
+}
+
+.profile-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 999px;
+}
+
+.account-avatar-lg {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 2px solid #dfd3c2;
+}
+
+.account-google-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 12px;
+  color: #8c7968;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.account-google-divider::before,
+.account-google-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #eadfce;
+}
+
+/* Onboarding Wizard Modal */
+.onboarding-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(29, 18, 12, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.onboarding-modal {
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fffdf8;
+  color: #2f2018;
+  border: 1px solid #e6dac8;
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: 0 26px 64px rgba(24, 15, 10, 0.34);
+}
+
+.onboarding-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.onboarding-head h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  margin: 6px 0 4px;
+  font-size: 1.65rem;
+  color: #362015;
+}
+
+.onboarding-head p {
+  margin: 0;
+  color: #6b5748;
+  font-size: 14px;
+}
+
+.onboarding-progress {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 16px 0 20px;
+}
+
+.onboarding-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: #eadfce;
+  transition: background 0.2s ease;
+}
+
+.onboarding-bar.active {
+  background: #b84a27;
+}
+
+.onboarding-body h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  margin: 0 0 6px;
+  color: #362015;
+}
+
+.lang-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.lang-choice-card {
+  position: relative;
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1.5px solid #e6dac8;
+  background: #fff;
+  color: #362015;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: all 0.16s ease;
+}
+
+.lang-choice-card:hover {
+  border-color: #c9866b;
+  background: #fff8f2;
+}
+
+.lang-choice-card.active {
+  border-color: #b84a27;
+  background: #fbf1ec;
+  box-shadow: 0 4px 14px rgba(184, 74, 39, 0.12);
+}
+
+.lang-choice-card strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.lang-choice-card span {
+  font-size: 12.5px;
+  color: #7d6a5a;
+}
+
+.lang-check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: #b84a27;
+}
+
+.onboarding-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f8f2e7;
+  border: 1px solid #eadfce;
+  font-size: 13.5px;
+  color: #493126;
+  margin-bottom: 16px;
+}
+
+.onboarding-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Home Discovery Search & Welcome Strip */
+.home-discovery-bar {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 28px;
+}
+
+.home-search-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 16px;
+  background: #fff;
+  border: 1.5px solid #e4d6c3;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(61, 40, 30, 0.06);
+}
+
+.home-search-card:focus-within {
+  border-color: #b84a27;
+  box-shadow: 0 10px 28px rgba(184, 74, 39, 0.12);
+}
+
+.home-search-icon {
+  color: #8c7968;
+  flex-shrink: 0;
+}
+
+.home-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  color: #2f2018;
+}
+
+.home-search-input::placeholder {
+  color: #9b8877;
+}
+
+.welcome-onboard-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #fff6ed;
+  border: 1px solid #ecd5c2;
+}
+
+.welcome-onboard-copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.welcome-onboard-copy strong {
+  display: block;
+  font-size: 14px;
+  color: #362015;
+}
+
+.welcome-onboard-copy span {
+  display: block;
+  font-size: 12.5px;
+  color: #6b5748;
+}
+
+/* Regional tile photo thumbnail */
+.region-tile-thumb {
+  width: 100%;
+  height: 92px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  background: #efe5d6;
+}
+
+.region-tile-thumb .recipe-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Per-Recipe Language Selector Bar */
+.recipe-lang-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  background: #fffaf2;
+  border: 1px solid #e6dac8;
+  border-radius: 14px;
+}
+
+.recipe-lang-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.recipe-lang-bar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.select-compact {
+  width: auto;
+  min-width: 190px;
+  padding: 7px 12px;
+  font-size: 13.5px;
+}
+
+.mobile-drawer-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  background: transparent;
+  border-radius: 10px;
+  color: #5b483a;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.mobile-drawer-action-btn:hover {
+  background: #f5e9df;
+  color: #b84a27;
+}
+
+/* Mobile App Bottom Navigation */
+.mobile-bottom-nav {
+  display: none;
+}
+
+/* Header & Profile PWA Install UI */
+.header-install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid #b84a27;
+  background: linear-gradient(135deg, #c04d28 0%, #9b3a1c 100%);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(184, 74, 39, 0.22);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+  white-space: nowrap;
+}
+
+.header-install-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(184, 74, 39, 0.28);
+  filter: brightness(1.04);
+}
+
+.header-installed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #eaf5ec;
+  border: 1px solid #b8dfc0;
+  color: #1d6431;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pwa-install-card {
+  background: linear-gradient(135deg, #fffaf3 0%, #f9efe3 100%);
+  border: 1px solid #e4ccb5;
+}
+
+.pwa-install-card-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pwa-status-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.pwa-direct-box {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #f8f2e7;
+  border: 1px solid #e6dac8;
+}
+
+.pwa-browser-steps {
+  margin-top: 16px;
+}
+
+.pwa-step-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #eadfce;
+  margin-bottom: 10px;
+}
+
+.pwa-step-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  color: #362015;
+  margin-bottom: 8px;
+}
+
+.pwa-step-card ol {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #5b483a;
+}
+
+.pwa-step-card li + li {
+  margin-top: 4px;
+}
+
+@media (max-width: 767px) {
+  .with-mobile-bottom-nav {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .brand-wordmark {
+    white-space: nowrap;
+    font-size: 1.05rem;
+  }
+
+  .header-right-actions {
+    gap: 8px;
+  }
+
+  .header-lang-chip {
+    display: none;
+  }
+
+  .header-install-btn {
+    padding: 6px 10px;
+  }
+
+  .header-install-text {
+    display: none;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 55;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    background: rgba(255, 253, 248, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid #e6dac8;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -6px 22px rgba(47, 32, 24, 0.08);
+  }
+
+  .bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 2px;
+    color: #7d6a5a;
+    font-size: 10px;
+    letter-spacing: -0.01em;
+    font-weight: 600;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+
+  .bottom-nav-item span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .bottom-nav-item.active {
+    color: #b84a27;
+    background: rgba(184, 74, 39, 0.08);
+  }
+
+  .onboarding-modal {
+    padding: 20px 18px;
+  }
+
+  .lang-choice-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* High Contrast Overrides for New App Components */
+html.high-contrast .onboarding-modal,
+html.high-contrast .home-search-card,
+html.high-contrast .recipe-lang-bar,
+html.high-contrast .welcome-onboard-banner,
+html.high-contrast .mobile-bottom-nav,
+html.high-contrast .lang-choice-card,
+html.high-contrast .pwa-install-card,
+html.high-contrast .pwa-direct-box,
+html.high-contrast .pwa-step-card {
+  background: #0f0d0b;
+  color: #fff;
+  border-color: #ffd166;
+}
+
+html.high-contrast .home-search-input,
+html.high-contrast .onboarding-head h2,
+html.high-contrast .onboarding-body h3,
+html.high-contrast .welcome-onboard-copy strong,
+html.high-contrast .lang-choice-card strong,
+html.high-contrast .pwa-step-title,
+html.high-contrast .pwa-step-card ol {
+  color: #fff;
+}
+
+html.high-contrast .bottom-nav-item.active,
+html.high-contrast .lang-choice-card.active {
+  color: #ffd166;
+  border-color: #ffd166;
+}
+

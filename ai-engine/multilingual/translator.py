@@ -15,8 +15,11 @@ import urllib.request
 from multilingual.ingredient_dictionary import INGREDIENTS
 from multilingual.language_handler import (
     SUPPORTED_LANGUAGES,
+    TRANSLATION_SUPPORTED_LANGUAGES,
     get_language_name,
+    get_translation_language_name,
     is_language_supported,
+    is_translation_language_supported,
 )
 from multilingual.quantity_dictionary import (
     APPROXIMATE_QUANTITIES,
@@ -231,8 +234,8 @@ def _build_transcript_translation_prompt(
     source_language: str,
     target_language: str,
 ) -> str:
-    source_name = get_language_name(source_language)
-    target_name = get_language_name(target_language)
+    source_name = get_translation_language_name(source_language)
+    target_name = get_translation_language_name(target_language)
     hints = _extract_glossary_hints(transcript, source_language, target_language)
     glossary_block = (
         "\nCULINARY GLOSSARY HINTS:\n" + "\n".join(hints) + "\n"
@@ -264,8 +267,8 @@ def _build_recipe_translation_prompt(
     source_language: str,
     target_language: str,
 ) -> str:
-    source_name = get_language_name(source_language)
-    target_name = get_language_name(target_language)
+    source_name = get_translation_language_name(source_language)
+    target_name = get_translation_language_name(target_language)
 
     payload = {
         "recipe_name": recipe_data.get("recipe_name", ""),
@@ -326,7 +329,7 @@ def _mock_translate_transcript(
     source_language: str,
     target_language: str,
 ) -> str:
-    target_name = get_language_name(target_language)
+    target_name = get_translation_language_name(target_language)
     return f"[{target_name} translation of {source_language}] {transcript.strip()}"
 
 
@@ -344,10 +347,10 @@ def translate_transcript(
     if not is_language_supported(source_language):
         raise ValueError(f"Unsupported source language code: {source_language}")
 
-    if not is_language_supported(target_language):
+    if not is_translation_language_supported(target_language):
         raise ValueError(
             f"Unsupported target language code: {target_language}. "
-            f"Supported: {', '.join(SUPPORTED_LANGUAGES.keys())}"
+            f"Supported: {', '.join(TRANSLATION_SUPPORTED_LANGUAGES.keys())}"
         )
 
     if source_language == target_language:
@@ -376,7 +379,7 @@ def translate_transcript(
             raise ValueError("Translation output did not contain translated_transcript.")
         if translated.strip().casefold() == transcript.strip().casefold():
             retry_prompt = (
-                f"Translate ONLY into {get_language_name(target_language)} ({target_language}). "
+                f"Translate ONLY into {get_translation_language_name(target_language)} ({target_language}). "
                 f"Do not output {get_language_name(source_language)}.\n"
                 + prompt
             )
@@ -425,10 +428,10 @@ def translate_recipe(
     source_language = recipe_data.get("original_language", "")
     original_transcript = recipe_data.get("original_transcript", "")
 
-    if not is_language_supported(source_language):
+    if not is_translation_language_supported(source_language):
         raise ValueError(f"Unsupported source language code: {source_language}")
 
-    if not is_language_supported(target_language):
+    if not is_translation_language_supported(target_language):
         raise ValueError(f"Unsupported target language code: {target_language}")
 
     if not isinstance(original_transcript, str) or not original_transcript.strip():
@@ -566,7 +569,7 @@ def translate_recipe(
             "translated_steps": normalized_steps,
         }
 
-    target_name = get_language_name(target_language)
+    target_name = get_translation_language_name(target_language)
     return {
         "source_language": source_language,
         "target_language": target_language,

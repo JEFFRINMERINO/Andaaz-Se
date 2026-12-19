@@ -9,11 +9,15 @@ import {
 import {
   BookMarked,
   BookOpen,
+  ChefHat,
   ChevronDown,
+  Compass,
   Contrast,
+  Download,
   FileText,
   Heart,
   House,
+  Languages,
   LogOut,
   Menu,
   Mic,
@@ -26,6 +30,9 @@ import {
 } from "lucide-react";
 
 import { fetchHealth } from "./api/client";
+import LanguageOnboardingModal from "./components/LanguageOnboardingModal";
+import PwaInstallModal from "./components/PwaInstallModal";
+import { RECIPE_CONTENT_LANGUAGES } from "./constants/languages";
 import { PreferencesProvider } from "./context/PreferencesContext";
 import { usePreferences } from "./context/usePreferences";
 import { WorkflowProvider } from "./context/WorkflowContext";
@@ -86,6 +93,13 @@ function AppShell() {
   const {
     uiLanguage,
     setUiLanguage,
+    recipeLanguage,
+    setRecipeLanguage,
+    onboardingModalOpen,
+    setOnboardingModalOpen,
+    canInstallApp,
+    isAppInstalled,
+    triggerPwaInstall,
     fontSize,
     setFontSize,
     highContrast,
@@ -161,12 +175,17 @@ function AppShell() {
     navigate(trimmed ? `/library?q=${encodeURIComponent(trimmed)}` : "/library");
   };
 
+  const params = new URLSearchParams(location.search);
   const isFavoritesTab =
-    location.pathname === "/library" &&
-    new URLSearchParams(location.search).get("favorites") === "true";
+    location.pathname === "/library" && params.get("favorites") === "true";
   const isCookbookTab =
-    (location.pathname === "/library" && !isFavoritesTab) ||
+    location.pathname === "/cookbook" ||
+    (location.pathname === "/library" && params.get("provenance") === "family_contributed");
+  const isExploreTab =
+    (location.pathname === "/library" && !isFavoritesTab && !isCookbookTab) ||
     location.pathname.startsWith("/recipes/");
+  const isProfileTab =
+    location.pathname === "/account" || location.pathname.startsWith("/contributors/");
 
   const userInitial = user?.display_name
     ? user.display_name.trim().charAt(0).toUpperCase()
@@ -174,6 +193,12 @@ function AppShell() {
 
   return (
     <div className="app-shell">
+      <LanguageOnboardingModal
+        isOpen={onboardingModalOpen}
+        onClose={() => setOnboardingModalOpen(false)}
+      />
+      <PwaInstallModal />
+
       <header className="site-header">
         <div className="site-header-inner">
           <div className="header-left-group">
@@ -206,6 +231,14 @@ function AppShell() {
 
             <NavLink
               to="/library"
+              className={`primary-nav-link ${isExploreTab ? "active" : ""}`}
+            >
+              <Compass size={16} />
+              <span>{t("navExplore")}</span>
+            </NavLink>
+
+            <NavLink
+              to="/cookbook"
               className={`primary-nav-link ${isCookbookTab ? "active" : ""}`}
             >
               <BookOpen size={16} />
@@ -232,6 +265,45 @@ function AppShell() {
               <Search size={19} />
             </button>
 
+            {!isAppInstalled ? (
+              <button
+                type="button"
+                className="header-install-btn"
+                onClick={triggerPwaInstall}
+                aria-label="Install Andaaz Se"
+                title={
+                  canInstallApp
+                    ? "Install Andaaz Se app"
+                    : "How to install Andaaz Se in your browser"
+                }
+              >
+                <Download size={15} />
+                <span className="header-install-text">Install Andaaz Se</span>
+              </button>
+            ) : (
+              <span className="header-installed-pill" title="Andaaz Se is installed as an app">
+                <Sparkles size={13} />
+                <span className="header-install-text">Installed</span>
+              </span>
+            )}
+
+            <button
+              type="button"
+              className="header-lang-chip"
+              aria-label="Configure app and recipe languages"
+              onClick={() => setOnboardingModalOpen(true)}
+              title="App & Recipe Languages"
+            >
+              <Languages size={14} />
+              <span>{uiLanguage.toUpperCase()}</span>
+              <span aria-hidden="true">/</span>
+              <span>
+                {recipeLanguage === "original"
+                  ? "ORIG"
+                  : recipeLanguage.split("-")[0].toUpperCase()}
+              </span>
+            </button>
+
             <div className="profile-dropdown-wrap" ref={profileRef}>
               <button
                 type="button"
@@ -241,7 +313,11 @@ function AppShell() {
                 onClick={() => setProfileOpen((prev) => !prev)}
               >
                 <span className="profile-avatar-circle">
-                  {userInitial || <User size={15} />}
+                  {user?.avatar_url ? (
+                    <img src={user.avatar_url} alt="" className="profile-avatar-img" />
+                  ) : (
+                    userInitial || <User size={15} />
+                  )}
                 </span>
                 <ChevronDown size={14} className="profile-chevron" />
               </button>
@@ -251,7 +327,9 @@ function AppShell() {
                   <div className="profile-menu-header">
                     <strong>{user ? user.display_name : "Kitchen Guest"}</strong>
                     <span>
-                      {user ? user.email : "Sign in to save private family recipes"}
+                      {user
+                        ? user.email || `@${user.username}`
+                        : "Sign in to save private family recipes"}
                     </span>
                   </div>
 
@@ -327,6 +405,23 @@ function AppShell() {
                     </div>
 
                     <div className="profile-pref-row">
+                      <label htmlFor="recipe-lang-select">{t("recipeLanguageLabel")}</label>
+                      <select
+                        id="recipe-lang-select"
+                        className="a11y-btn"
+                        aria-label="Default recipe language"
+                        value={recipeLanguage}
+                        onChange={(e) => setRecipeLanguage(e.target.value)}
+                      >
+                        {RECIPE_CONTENT_LANGUAGES.map((l) => (
+                          <option key={l.code} value={l.code}>
+                            {l.nativeName}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="profile-pref-row">
                       <span>{t("fontSize")} & Contrast</span>
                       <div style={{ display: "flex", gap: 6 }}>
                         <button
@@ -355,6 +450,28 @@ function AppShell() {
                         </button>
                       </div>
                     </div>
+
+                    {!isAppInstalled ? (
+                      <button
+                        type="button"
+                        className="secondary-btn btn-sm"
+                        style={{ justifyContent: "center" }}
+                        onClick={() => {
+                          closeAllMenus();
+                          triggerPwaInstall();
+                        }}
+                      >
+                        <Download size={14} />{" "}
+                        {canInstallApp ? "Install Andaaz Se" : "Install Andaaz Se (How-To)"}
+                      </button>
+                    ) : (
+                      <div
+                        className="badge badge-verified"
+                        style={{ justifyContent: "center", width: "100%", padding: "6px 10px" }}
+                      >
+                        Andaaz Se Installed
+                      </div>
+                    )}
 
                     <div className="profile-status-row">
                       {healthError ? (
@@ -425,7 +542,7 @@ function AppShell() {
         )}
       </header>
 
-      {/* Mobile slide-over navigation drawer */}
+      {/* Mobile slide-over kitchen workflows drawer */}
       <div
         className={`mobile-drawer-backdrop ${mobileMenuOpen ? "open" : ""}`}
         onClick={closeAllMenus}
@@ -455,6 +572,13 @@ function AppShell() {
           </NavLink>
           <NavLink
             to="/library"
+            className={() => (isExploreTab ? "active" : "")}
+            onClick={closeAllMenus}
+          >
+            <Compass size={17} /> {t("navExplore")}
+          </NavLink>
+          <NavLink
+            to="/cookbook"
             className={() => (isCookbookTab ? "active" : "")}
             onClick={closeAllMenus}
           >
@@ -486,12 +610,34 @@ function AppShell() {
             <BookMarked size={17} /> {t("navGlossary")}
           </NavLink>
           <NavLink to="/account" onClick={closeAllMenus}>
-            <User size={17} /> {user ? user.display_name : t("navAccount")}
+            <User size={17} /> {user ? user.display_name : t("navProfile")}
           </NavLink>
+          <button
+            type="button"
+            className="mobile-drawer-action-btn"
+            onClick={() => {
+              closeAllMenus();
+              setOnboardingModalOpen(true);
+            }}
+          >
+            <Languages size={17} /> Language Setup
+          </button>
+          {!isAppInstalled && (
+            <button
+              type="button"
+              className="mobile-drawer-action-btn"
+              onClick={() => {
+                closeAllMenus();
+                triggerPwaInstall();
+              }}
+            >
+              <Download size={17} /> Install Andaaz Se
+            </button>
+          )}
         </nav>
       </aside>
 
-      <main className="main-content">
+      <main className="main-content with-mobile-bottom-nav">
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/record" element={<RecordRecipe />} />
@@ -499,6 +645,7 @@ function AppShell() {
           <Route path="/transcript-review" element={<TranscriptReview />} />
           <Route path="/recipe-review" element={<GeneratedRecipe />} />
           <Route path="/library" element={<RecipeLibrary />} />
+          <Route path="/cookbook" element={<RecipeLibrary cookbookMode />} />
           <Route path="/recipes/:recipeId" element={<RecipeDetails />} />
           <Route path="/glossary" element={<GlossaryPage />} />
           <Route path="/account" element={<AccountPage />} />
@@ -506,6 +653,52 @@ function AppShell() {
           <Route path="*" element={<Dashboard />} />
         </Routes>
       </main>
+
+      {/* Mobile App Bottom Navigation Bar */}
+      <nav className="mobile-bottom-nav" aria-label="App bottom navigation">
+        <NavLink
+          to="/"
+          end
+          className={({ isActive }) =>
+            `bottom-nav-item ${isActive ? "active" : ""}`
+          }
+        >
+          <House size={20} />
+          <span>{t("navHome")}</span>
+        </NavLink>
+
+        <NavLink
+          to="/library"
+          className={`bottom-nav-item ${isExploreTab ? "active" : ""}`}
+        >
+          <Compass size={20} />
+          <span>{t("navExplore")}</span>
+        </NavLink>
+
+        <NavLink
+          to="/cookbook"
+          className={`bottom-nav-item ${isCookbookTab ? "active" : ""}`}
+        >
+          <ChefHat size={20} />
+          <span>{t("navCookbook")}</span>
+        </NavLink>
+
+        <NavLink
+          to="/library?favorites=true"
+          className={`bottom-nav-item ${isFavoritesTab ? "active" : ""}`}
+        >
+          <Heart size={20} />
+          <span>{t("navFavourites")}</span>
+        </NavLink>
+
+        <NavLink
+          to="/account"
+          className={`bottom-nav-item ${isProfileTab ? "active" : ""}`}
+        >
+          <User size={20} />
+          <span>{t("navProfile")}</span>
+        </NavLink>
+      </nav>
     </div>
   );
 }

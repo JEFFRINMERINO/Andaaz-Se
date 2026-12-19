@@ -39,6 +39,16 @@ def health_check():
             {"code": "ta-IN", "name": "Tamil"},
             {"code": "hi-IN", "name": "Hindi"},
         ],
+        "translation_languages": [
+            {"code": "en-IN", "name": "English"},
+            {"code": "ta-IN", "name": "Tamil"},
+            {"code": "hi-IN", "name": "Hindi"},
+            {"code": "te-IN", "name": "Telugu"},
+            {"code": "ml-IN", "name": "Malayalam"},
+            {"code": "kn-IN", "name": "Kannada"},
+            {"code": "bn-IN", "name": "Bengali"},
+        ],
+        "google_oauth_configured": bool(os.getenv("GOOGLE_CLIENT_ID", "").strip()),
         "storage_backend": get_storage_backend(),
         "aws_transcribe_note": (
             "Amazon S3 upload is active; Amazon Transcribe currently requires "

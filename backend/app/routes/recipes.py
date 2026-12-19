@@ -1,4 +1,5 @@
 
+import os
 from math import ceil
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -37,6 +38,10 @@ from app.services.favorites_service import (
     add_favorite,
     get_favorites,
     remove_favorite,
+)
+from app.services.translation_cache_service import (
+    get_cached_translation,
+    save_cached_translation,
 )
 
 from app.database.dynamodb import (
@@ -231,20 +236,58 @@ def validate_recipe_endpoint(request: ValidateRecipeRequest):
 
 @router.post("/translate", response_model=TranslateRecipeResponse)
 def translate_recipe_endpoint(request: TranslateRecipeRequest):
+    recipe_dict = request.recipe.model_dump()
+    ai_mode = os.getenv("ANDAAZ_AI_PROVIDER", "ollama").strip().lower()
+    if (
+        ai_mode != "mock"
+        and recipe_dict.get("original_language") != request.target_language
+    ):
+        cached = get_cached_translation(recipe_dict, request.target_language)
+        if cached:
+            return TranslateRecipeResponse(
+                **cached,
+                cached=True,
+                translation_provider=os.getenv("OLLAMA_MODEL", "qwen2.5:3b"),
+            )
+
     try:
         translated = translate_recipe_content(
-            recipe_data=request.recipe.model_dump(),
+            recipe_data=recipe_dict,
             target_language=request.target_language,
         )
-        return TranslateRecipeResponse(**translated)
+        provider_label = (
+            "mock"
+            if ai_mode == "mock"
+            else os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
+        )
+        if (
+            ai_mode != "mock"
+            and recipe_dict.get("original_language") != request.target_language
+        ):
+            save_cached_translation(recipe_dict, request.target_language, translated)
+
+        return TranslateRecipeResponse(
+            **translated,
+            cached=False,
+            translation_provider=provider_label,
+        )
 
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error))
 
+    except (RuntimeError, TimeoutError, OSError) as error:
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Translation unavailable: the AI translation service could not be reached "
+                f"or did not return a valid translation ({error}). Original recipe preserved."
+            ),
+        )
+
     except Exception as error:
         raise HTTPException(
-            status_code=500,
-            detail=f"Recipe translation failed: {str(error)}",
+            status_code=503,
+            detail=f"Translation service unavailable: {str(error)}",
         )
 
 

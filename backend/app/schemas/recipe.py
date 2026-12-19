@@ -54,6 +54,7 @@ class RecipeSchema(BaseModel):
     dietary_type: Optional[Literal["vegetarian", "non_vegetarian", "vegan"]] = None
     servings: int = Field(default=4, ge=1, le=100)
     cooking_time: Optional[str] = None
+    difficulty: Optional[str] = None
     occasion: Optional[str] = None
     family_collection: Optional[str] = None
     family_attribution: Optional[str] = None
@@ -116,6 +117,8 @@ class TranslateRecipeResponse(BaseModel):
     translated_transcript: str
     translated_ingredients: list[IngredientSchema] = Field(default_factory=list)
     translated_steps: list[RecipeStepSchema] = Field(default_factory=list)
+    cached: bool = False
+    translation_provider: str = "qwen2.5:3b"
 
 
 class DeleteRecipeResponse(BaseModel):
