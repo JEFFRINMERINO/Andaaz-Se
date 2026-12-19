@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   CheckCircle2,
   Compass,
@@ -36,19 +37,29 @@ export default function PwaInstallModal() {
     };
   }, [installGuideOpen]);
 
-  if (!installGuideOpen) return null;
-
   return (
-    <div
-      className="onboarding-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Install Andaaz Se application"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) setInstallGuideOpen(false);
-      }}
-    >
-      <div className="onboarding-modal pwa-guide-modal">
+    <AnimatePresence>
+      {installGuideOpen && (
+        <motion.div
+          className="onboarding-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Install Andaaz Se application"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setInstallGuideOpen(false);
+          }}
+        >
+          <motion.div
+            className="onboarding-modal pwa-guide-modal"
+            initial={{ opacity: 0, scale: 0.96, y: 14 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 10 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          >
         <div className="onboarding-head">
           <div>
             <span className="eyebrow">
@@ -171,7 +182,9 @@ export default function PwaInstallModal() {
             Close
           </button>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

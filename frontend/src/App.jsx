@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {
   NavLink,
   Route,
@@ -31,6 +32,7 @@ import {
 
 import { fetchHealth } from "./api/client";
 import LanguageOnboardingModal from "./components/LanguageOnboardingModal";
+import { PageTransition } from "./components/MotionPrimitives";
 import PwaInstallModal from "./components/PwaInstallModal";
 import { RECIPE_CONTENT_LANGUAGES } from "./constants/languages";
 import { PreferencesProvider } from "./context/PreferencesContext";
@@ -156,6 +158,10 @@ function AppShell() {
       searchInputRef.current.focus();
     }
   }, [searchOpen]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   const closeAllMenus = () => {
     setMobileMenuOpen(false);
@@ -322,8 +328,16 @@ function AppShell() {
                 <ChevronDown size={14} className="profile-chevron" />
               </button>
 
-              {profileOpen && (
-                <div className="profile-menu" role="menu">
+              <AnimatePresence>
+                {profileOpen && (
+                  <motion.div
+                    className="profile-menu"
+                    role="menu"
+                    initial={{ opacity: 0, y: -6, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.97 }}
+                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                  >
                   <div className="profile-menu-header">
                     <strong>{user ? user.display_name : "Kitchen Guest"}</strong>
                     <span>
@@ -507,39 +521,48 @@ function AppShell() {
                       )}
                     </div>
                   </div>
-                </div>
-              )}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
         </div>
 
-        {searchOpen && (
-          <div className="header-search-bar">
-            <form onSubmit={handleQuickSearchSubmit} className="header-search-form">
-              <Search size={17} color="#7d6a5a" />
-              <input
-                ref={searchInputRef}
-                type="search"
-                className="header-search-input"
-                aria-label="Quick search recipes"
-                placeholder={t("searchPlaceholder")}
-                value={quickSearch}
-                onChange={(e) => setQuickSearch(e.target.value)}
-              />
-              <button type="submit" className="primary-btn" style={{ padding: "8px 16px" }}>
-                Search
-              </button>
-              <button
-                type="button"
-                className="header-icon-btn"
-                aria-label="Close search"
-                onClick={() => setSearchOpen(false)}
-              >
-                <X size={17} />
-              </button>
-            </form>
-          </div>
-        )}
+        <AnimatePresence>
+          {searchOpen && (
+            <motion.div
+              className="header-search-bar"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <form onSubmit={handleQuickSearchSubmit} className="header-search-form">
+                <Search size={17} color="#7d6a5a" />
+                <input
+                  ref={searchInputRef}
+                  type="search"
+                  className="header-search-input"
+                  aria-label="Quick search recipes"
+                  placeholder={t("searchPlaceholder")}
+                  value={quickSearch}
+                  onChange={(e) => setQuickSearch(e.target.value)}
+                />
+                <button type="submit" className="primary-btn" style={{ padding: "8px 16px" }}>
+                  Search
+                </button>
+                <button
+                  type="button"
+                  className="header-icon-btn"
+                  aria-label="Close search"
+                  onClick={() => setSearchOpen(false)}
+                >
+                  <X size={17} />
+                </button>
+              </form>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
       {/* Mobile slide-over kitchen workflows drawer */}
@@ -638,20 +661,24 @@ function AppShell() {
       </aside>
 
       <main className="main-content with-mobile-bottom-nav">
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/record" element={<RecordRecipe />} />
-          <Route path="/upload" element={<UploadRecipe />} />
-          <Route path="/transcript-review" element={<TranscriptReview />} />
-          <Route path="/recipe-review" element={<GeneratedRecipe />} />
-          <Route path="/library" element={<RecipeLibrary />} />
-          <Route path="/cookbook" element={<RecipeLibrary cookbookMode />} />
-          <Route path="/recipes/:recipeId" element={<RecipeDetails />} />
-          <Route path="/glossary" element={<GlossaryPage />} />
-          <Route path="/account" element={<AccountPage />} />
-          <Route path="/contributors/:userId" element={<AccountPage />} />
-          <Route path="*" element={<Dashboard />} />
-        </Routes>
+        <AnimatePresence mode="wait" initial={false}>
+          <PageTransition key={location.pathname}>
+            <Routes location={location}>
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/record" element={<RecordRecipe />} />
+              <Route path="/upload" element={<UploadRecipe />} />
+              <Route path="/transcript-review" element={<TranscriptReview />} />
+              <Route path="/recipe-review" element={<GeneratedRecipe />} />
+              <Route path="/library" element={<RecipeLibrary />} />
+              <Route path="/cookbook" element={<RecipeLibrary cookbookMode />} />
+              <Route path="/recipes/:recipeId" element={<RecipeDetails />} />
+              <Route path="/glossary" element={<GlossaryPage />} />
+              <Route path="/account" element={<AccountPage />} />
+              <Route path="/contributors/:userId" element={<AccountPage />} />
+              <Route path="*" element={<Dashboard />} />
+            </Routes>
+          </PageTransition>
+        </AnimatePresence>
       </main>
 
       {/* Mobile App Bottom Navigation Bar */}
@@ -705,10 +732,12 @@ function AppShell() {
 
 export default function App() {
   return (
-    <PreferencesProvider>
-      <WorkflowProvider>
-        <AppShell />
-      </WorkflowProvider>
-    </PreferencesProvider>
+    <MotionConfig reducedMotion="user">
+      <PreferencesProvider>
+        <WorkflowProvider>
+          <AppShell />
+        </WorkflowProvider>
+      </PreferencesProvider>
+    </MotionConfig>
   );
 }

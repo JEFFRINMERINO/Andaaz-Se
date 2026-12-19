@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { AnimatePresence, motion } from "motion/react";
 import {
   AlertCircle,
   ArrowLeft,
@@ -526,12 +527,14 @@ function RecipeDetailsBody({
 
   return (
     <div className="page-container">
-      {voiceModeOpen && (
-        <VoiceCookingMode
-          recipe={displayedRecipe}
-          onClose={() => setVoiceModeOpen(false)}
-        />
-      )}
+      <AnimatePresence>
+        {voiceModeOpen && (
+          <VoiceCookingMode
+            recipe={displayedRecipe}
+            onClose={() => setVoiceModeOpen(false)}
+          />
+        )}
+      </AnimatePresence>
 
       <div style={{ marginBottom: 14 }}>
         <button
@@ -543,7 +546,13 @@ function RecipeDetailsBody({
         </button>
       </div>
 
-      <RecipeImage recipe={recipe} variant="hero" eager />
+      <motion.div
+        initial={{ opacity: 0.78, scale: 0.985 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <RecipeImage recipe={recipe} variant="hero" eager />
+      </motion.div>
 
       <div className="page-header">
         <div>
